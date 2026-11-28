@@ -90,7 +90,6 @@
       display: flex; justify-content: space-between; align-items: flex-end;
       gap: 3rem;
     }
-    .hero-left {}
     .hero-tag {
       font-size: 10px; letter-spacing: 3px;
       text-transform: uppercase; color: var(--orange);
@@ -182,7 +181,6 @@
     .work-card:hover .v-wrap video { transform: scale(1.04); }
     video::-webkit-media-controls { display: none !important; }
     video { pointer-events: none; }
-    .v-wrap { pointer-events: all; }
 
     /* play overlay on hover */
     .v-play {
@@ -269,7 +267,6 @@
       display: grid; grid-template-columns: 1fr 1fr;
       gap: 5rem; align-items: center; margin-top: 3rem;
     }
-    .about-left {}
     .about-name {
       font-family: 'Syne', sans-serif;
       font-size: clamp(2.5rem, 5vw, 4.5rem);
@@ -280,7 +277,6 @@
     .about-desc { font-size: .92rem; color: rgba(240,237,232,0.55); line-height: 2; }
     .about-desc p + p { margin-top: 1rem; }
     .about-desc strong { color: var(--text); font-weight: 400; }
-    .about-right {}
     .about-facts {
       display: grid; grid-template-columns: 1fr 1fr;
       gap: 1px; background: var(--border);
@@ -372,7 +368,7 @@
       .about-layout, .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
       .form-row { grid-template-columns: 1fr; }
       footer { flex-direction: column; text-align: center; padding: 1.5rem; }
-      .nav-links li:nth-child(n+3) { display: none; }
+      .nav-links li:nth-child(2), .nav-links li:nth-child(3) { display: none; }
     }
     @media (max-width: 560px) {
       .hero-title { font-size: clamp(2.4rem, 11vw, 3rem); }
@@ -578,7 +574,7 @@
       </div>
       <div class="about-avail">
         <span class="avail-dot"></span>
-        Open to Briefs — 2025
+        Open to Briefs — 2026
       </div>
     </div>
   </div>
@@ -640,7 +636,7 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">LOW<span>WW</span></div>
-  <p class="footer-copy">© 2025 Lhouei Jay P. Amion · Motion Designer & Art Director</p>
+  <p class="footer-copy">© 2026 Lhouei Jay P. Amion · Motion Designer & Art Director</p>
   <div class="footer-links">
     <a href="https://www.instagram.com/xzxzbczbz/" target="_blank">Instagram</a>
     <a href="https://www.facebook.com/mamalhouei" target="_blank">Facebook</a>
@@ -668,12 +664,17 @@ const obs = new IntersectionObserver(entries => {
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-/* VIDEO HOVER AUTOPLAY on row hover */
-document.querySelectorAll('.work-row').forEach(row => {
-  const vid = row.querySelector('video');
+/* VIDEO: play on card hover, play button toggles (for touch) */
+function toggleV(id, btn) {
+  const v = document.getElementById(id);
+  v.paused ? v.play() : v.pause();
+  btn.textContent = v.paused ? '▶' : '❚❚';
+}
+document.querySelectorAll('.work-card, .dragon-card').forEach(card => {
+  const vid = card.querySelector('video');
   if (!vid) return;
-  row.addEventListener('mouseenter', () => vid.play());
-  row.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
+  card.addEventListener('mouseenter', () => vid.play());
+  card.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
 });
 
 /* RIGHT CLICK BLOCK */
