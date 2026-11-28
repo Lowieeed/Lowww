@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T21:00:00Z",
+  "title": "Design System: LOWWW",
+  "extensions": {
+    "colorMeta": {
+      "live": {
+        "role": "primary",
+        "displayName": "Projector Ember",
+        "canonical": "#ff5a36",
+        "tonalRamp": [
+          "#3d1208",
+          "#5e1b0c",
+          "#8a2710",
+          "#b83516",
+          "#e04621",
+          "#ff5a36",
+          "#ff9a80",
+          "#ffd9cf"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Screening-Room Charcoal",
+        "canonical": "#121110",
+        "tonalRamp": [
+          "#0a0a09",
+          "#121110",
+          "#1a1917",
+          "#22201e",
+          "#3a3733",
+          "#5e5a54",
+          "#8a8378",
+          "#c9c2b7"
+        ]
+      },
+      "ground-2": {
+        "role": "neutral",
+        "displayName": "Lifted Charcoal",
+        "canonical": "#1a1917",
+        "tonalRamp": [
+          "#0a0a09",
+          "#121110",
+          "#1a1917",
+          "#22201e",
+          "#3a3733",
+          "#5e5a54",
+          "#8a8378",
+          "#c9c2b7"
+        ]
+      },
+      "ground-3": {
+        "role": "neutral",
+        "displayName": "Raised Charcoal",
+        "canonical": "#22201e",
+        "tonalRamp": [
+          "#0a0a09",
+          "#121110",
+          "#1a1917",
+          "#22201e",
+          "#3a3733",
+          "#5e5a54",
+          "#8a8378",
+          "#c9c2b7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "#ece6dc",
+        "tonalRamp": [
+          "#2e2b27",
+          "#4a4640",
+          "#6b665e",
+          "#8a8378",
+          "#aaa398",
+          "#cbc4b9",
+          "#ece6dc",
+          "#f7f4ef"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Dust",
+        "canonical": "#aaa398",
+        "tonalRamp": [
+          "#2e2b27",
+          "#4a4640",
+          "#6b665e",
+          "#8a8378",
+          "#aaa398",
+          "#cbc4b9",
+          "#ece6dc",
+          "#f7f4ef"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ash",
+        "canonical": "#8a8378",
+        "tonalRamp": [
+          "#2e2b27",
+          "#4a4640",
+          "#6b665e",
+          "#8a8378",
+          "#aaa398",
+          "#cbc4b9",
+          "#ece6dc",
+          "#f7f4ef"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(236, 230, 220, 0.12)",
+        "tonalRamp": [
+          "#2e2b27",
+          "#4a4640",
+          "#6b665e",
+          "#8a8378",
+          "#aaa398",
+          "#cbc4b9",
+          "#ece6dc",
+          "#f7f4ef"
+        ]
+      },
+      "line-2": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "rgba(236, 230, 220, 0.24)",
+        "tonalRamp": [
+          "#2e2b27",
+          "#4a4640",
+          "#6b665e",
+          "#8a8378",
+          "#aaa398",
+          "#cbc4b9",
+          "#ece6dc",
+          "#f7f4ef"
+        ]
+      },
+      "frame-black": {
+        "role": "neutral",
+        "displayName": "Frame Black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#0a0a09",
+          "#121110",
+          "#1a1917",
+          "#22201e",
+          "#3a3733",
+          "#5e5a54",
+          "#8a8378",
+          "#c9c2b7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Title cards and the type study; never page headings."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The single intro statement."
+      },
+      "title-section": {
+        "displayName": "Title Section",
+        "purpose": "Section headings with an Ash subtitle."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Work tile, service and reel film names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text at 36 to 40ch."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "About copy, Dust with Bone emphasis."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav, metadata, socials, form status."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Counters, state pills and tags; tabular numerals."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "LOWWW only."
+      }
+    },
+    "shadows": [],
+    "gradients": [
+      {
+        "name": "reel-shade",
+        "value": "linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0))",
+        "purpose": "Bottom 45% of the showreel, for caption legibility only."
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid #ff5a36; outline-offset: 3px",
+      "purpose": "All interactive elements; inputs use an ember border instead."
+    },
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Reveals: reel caption wipe (0.6s), tile video scale (0.9s)."
+      },
+      {
+        "name": "state",
+        "value": "0.2s",
+        "purpose": "Colour, border and background transitions on links, buttons, fields."
+      },
+      {
+        "name": "header-border",
+        "value": "0.3s",
+        "purpose": "Header hairline appearing on scroll."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transitions 0.01ms; reel and study do not autoplay",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "560px"
+      },
+      {
+        "name": "md",
+        "value": "760px"
+      },
+      {
+        "name": "lg",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Start a Brief Button",
+      "kind": "button",
+      "refersTo": "button-brief",
+      "description": "Outlined pill in the header; the primary action to start a brief.",
+      "html": "<a class=\"ds-btn-brief\" href=\"#contact\">Start a brief</a>",
+      "css": ":root{--ground:#121110;--ground-2:#1a1917;--ground-3:#22201e;--line:rgba(236,230,220,0.12);--line-2:rgba(236,230,220,0.24);--ink:#ece6dc;--ink-2:#aaa398;--ink-3:#8a8378;--live:#ff5a36;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-btn-brief{font-family:'Schibsted Grotesk',system-ui,sans-serif;display:inline-block;font-size:15px;color:var(--ink);text-decoration:none;padding:9px 16px;border:1px solid var(--line-2);border-radius:999px;background:transparent;transition:border-color .2s,background-color .2s,color .2s;} .ds-btn-brief:hover{border-color:var(--ink);background:var(--ink);color:var(--ground);} .ds-btn-brief:focus-visible{outline:2px solid var(--live);outline-offset:3px;}"
+    },
+    {
+      "name": "Send Button",
+      "kind": "button",
+      "refersTo": "button-send",
+      "description": "Solid bone pill that submits the brief form.",
+      "html": "<button class=\"ds-btn-send\" type=\"button\">Send brief <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg></button>",
+      "css": ":root{--ground:#121110;--ground-2:#1a1917;--ground-3:#22201e;--line:rgba(236,230,220,0.12);--line-2:rgba(236,230,220,0.24);--ink:#ece6dc;--ink-2:#aaa398;--ink-3:#8a8378;--live:#ff5a36;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-btn-send{font-family:'Schibsted Grotesk',system-ui,sans-serif;display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border:0;border-radius:999px;background:var(--ink);color:var(--ground);font-weight:650;font-size:16px;cursor:pointer;transition:background-color .2s,opacity .2s;} .ds-btn-send svg{width:16px;height:16px;} .ds-btn-send:hover{background:#fff;} .ds-btn-send:focus-visible{outline:2px solid var(--live);outline-offset:3px;} .ds-btn-send[disabled]{opacity:.55;cursor:progress;}"
+    },
+    {
+      "name": "Reel Control",
+      "kind": "button",
+      "refersTo": "button-reel-control",
+      "description": "44px circular play/pause or next control laid over footage.",
+      "html": "<div class=\"ds-reel-bg\"><button class=\"ds-ctrl\" type=\"button\" aria-label=\"Pause\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"2.5\" width=\"3\" height=\"11\" fill=\"currentColor\"/><rect x=\"9.5\" y=\"2.5\" width=\"3\" height=\"11\" fill=\"currentColor\"/></svg></button><button class=\"ds-ctrl\" type=\"button\" aria-label=\"Next\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 2.5v11l7.5-5.5zM11.5 2.5h2v11h-2z\" fill=\"currentColor\"/></svg></button></div>",
+      "css": ":root{--ground:#121110;--ground-2:#1a1917;--ground-3:#22201e;--line:rgba(236,230,220,0.12);--line-2:rgba(236,230,220,0.24);--ink:#ece6dc;--ink-2:#aaa398;--ink-3:#8a8378;--live:#ff5a36;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-reel-bg{display:flex;gap:8px;padding:16px;background:#000;} .ds-ctrl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:rgba(18,17,16,.55);border:1px solid rgba(236,230,220,.3);cursor:pointer;transition:background-color .2s,border-color .2s;} .ds-ctrl svg{width:16px;height:16px;} .ds-ctrl:hover{background:var(--ink);color:var(--ground);border-color:var(--ink);} .ds-ctrl:focus-visible{outline:2px solid var(--live);outline-offset:3px;}"
+    },
+    {
+      "name": "Honesty Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Outlined pill carrying a work's label (Concept, Original).",
+      "html": "<span class=\"ds-tag\">Concept</span>",
+      "css": ":root{--ground:#121110;--ground-2:#1a1917;--ground-3:#22201e;--line:rgba(236,230,220,0.12);--line-2:rgba(236,230,220,0.24);--ink:#ece6dc;--ink-2:#aaa398;--ink-3:#8a8378;--live:#ff5a36;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-tag{font-family:'Schibsted Grotesk',system-ui,sans-serif;display:inline-block;font-size:13px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:3px 10px;white-space:nowrap;}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Labelled form field on lifted charcoal; ember border on focus.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-f\">Email</label><input id=\"ds-f\" type=\"email\" placeholder=\"you@studio.com\"></div>",
+      "css": ":root{--ground:#121110;--ground-2:#1a1917;--ground-3:#22201e;--line:rgba(236,230,220,0.12);--line-2:rgba(236,230,220,0.24);--ink:#ece6dc;--ink-2:#aaa398;--ink-3:#8a8378;--live:#ff5a36;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-field{font-family:'Schibsted Grotesk',system-ui,sans-serif;display:grid;gap:6px;} .ds-field label{font-size:14px;color:var(--ink-2);} .ds-field input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--ground-2);border:1px solid var(--line);border-radius:4px;padding:12px 14px;transition:border-color .2s,background-color .2s;caret-color:var(--live);} .ds-field input::placeholder{color:var(--ink-3);} .ds-field input:hover{border-color:var(--line-2);} .ds-field input:focus{outline:none;border-color:var(--live);background:var(--ground-3);}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "description": "Sticky header: wordmark, Dust links, brief pill.",
+      "html": "<header class=\"ds-head\"><a class=\"ds-wordmark\" href=\"#\">LOWWW</a><nav class=\"ds-nav\"><a href=\"#\">Work</a><a href=\"#\">About</a><a class=\"ds-brief\" href=\"#\">Start a brief</a></nav></header>",
+      "css": ":root{--ground:#121110;--ground-2:#1a1917;--ground-3:#22201e;--line:rgba(236,230,220,0.12);--line-2:rgba(236,230,220,0.24);--ink:#ece6dc;--ink-2:#aaa398;--ink-3:#8a8378;--live:#ff5a36;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-head{font-family:'Schibsted Grotesk',system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 24px;background:rgba(18,17,16,.94);border-bottom:1px solid var(--line);color:var(--ink);} .ds-wordmark{font-weight:800;font-size:17px;letter-spacing:.14em;text-decoration:none;color:var(--ink);} .ds-nav{display:flex;align-items:center;gap:28px;font-size:15px;} .ds-nav a{text-decoration:none;color:var(--ink-2);padding-block:10px;transition:color .2s;} .ds-nav a:hover{color:var(--ink);} .ds-nav .ds-brief{color:var(--ink);padding:9px 16px;border:1px solid var(--line-2);border-radius:999px;transition:border-color .2s,background-color .2s;} .ds-nav .ds-brief:hover{border-color:var(--ink);background:var(--ink);color:var(--ground);} .ds-nav a:focus-visible,.ds-wordmark:focus-visible{outline:2px solid var(--live);outline-offset:3px;}"
+    },
+    {
+      "name": "Work Tile",
+      "kind": "card",
+      "refersTo": "film-frame",
+      "description": "Square 16:9 film frame on black with state pill, then an unboxed caption row.",
+      "html": "<article class=\"ds-tile\"><button class=\"ds-media\" type=\"button\"><span class=\"ds-state\"><span class=\"ds-dot\"></span>Playing</span></button><div class=\"ds-info\"><h3>Kinetic Energy Ad</h3><p>Red Bull · Product ad · AI generated</p><span class=\"ds-tagx\">Concept</span></div></article>",
+      "css": ":root{--ground:#121110;--ground-2:#1a1917;--ground-3:#22201e;--line:rgba(236,230,220,0.12);--line-2:rgba(236,230,220,0.24);--ink:#ece6dc;--ink-2:#aaa398;--ink-3:#8a8378;--live:#ff5a36;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-tile{font-family:'Schibsted Grotesk',system-ui,sans-serif;color:var(--ink);max-width:520px;} .ds-media{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;border:0;cursor:pointer;} .ds-media:focus-visible{outline:2px solid var(--live);outline-offset:3px;} .ds-state{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:7px;font-size:13px;padding:5px 11px 5px 9px;border-radius:999px;background:rgba(18,17,16,.7);color:var(--ink);} .ds-dot{width:8px;height:8px;border-radius:50%;background:var(--live);} .ds-info{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding-top:16px;} .ds-info h3{margin:0;font-size:1.2rem;font-weight:650;letter-spacing:-.01em;line-height:1.25;} .ds-info p{margin:0;grid-column:1;color:var(--ink-2);font-size:15px;} .ds-tagx{grid-column:2;grid-row:1/span 2;align-self:start;font-size:13px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:3px 10px;}"
+    },
+    {
+      "name": "Title Card",
+      "kind": "custom",
+      "refersTo": "title-card",
+      "description": "Stand-in frame for work without footage: display-weight name on lifted charcoal.",
+      "html": "<div class=\"ds-card-title\"><strong>Dragon<br>Emperor</strong><small>Trailer video coming soon</small></div>",
+      "css": ":root{--ground:#121110;--ground-2:#1a1917;--ground-3:#22201e;--line:rgba(236,230,220,0.12);--line-2:rgba(236,230,220,0.24);--ink:#ece6dc;--ink-2:#aaa398;--ink-3:#8a8378;--live:#ff5a36;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-card-title{font-family:'Schibsted Grotesk',system-ui,sans-serif;aspect-ratio:16/9;max-width:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;background:var(--ground-2);} .ds-card-title strong{font-size:3.4rem;font-weight:800;letter-spacing:-.04em;line-height:.9;color:var(--ink);} .ds-card-title small{margin-top:12px;font-size:14px;color:var(--ink-2);}"
+    },
+    {
+      "name": "Showreel Caption Bar",
+      "kind": "custom",
+      "description": "Reel caption over shade: tabular counter, film name, metadata, ember progress line.",
+      "html": "<figure class=\"ds-reel\"><div class=\"ds-shade\"></div><figcaption class=\"ds-bar\"><p class=\"ds-count\">01 / 02</p><p class=\"ds-name\">Particle Brand Film</p><p class=\"ds-meta\">Apple · Brand visual · AI generated · Concept</p></figcaption><div class=\"ds-prog\"><i></i></div></figure>",
+      "css": ":root{--ground:#121110;--ground-2:#1a1917;--ground-3:#22201e;--line:rgba(236,230,220,0.12);--line-2:rgba(236,230,220,0.24);--ink:#ece6dc;--ink-2:#aaa398;--ink-3:#8a8378;--live:#ff5a36;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-reel{font-family:'Schibsted Grotesk',system-ui,sans-serif;position:relative;margin:0;aspect-ratio:16/9;max-width:640px;background:#000;overflow:hidden;color:var(--ink);} .ds-shade{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0));} .ds-bar{position:absolute;left:0;right:0;bottom:0;padding:24px;} .ds-bar p{margin:0;} .ds-count{font-size:13px;color:rgba(236,230,220,.75);margin-bottom:4px;font-variant-numeric:tabular-nums;} .ds-name{font-size:1.5rem;font-weight:650;letter-spacing:-.015em;line-height:1.15;} .ds-meta{font-size:14px;color:rgba(236,230,220,.8);} .ds-prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(236,230,220,.15);} .ds-prog i{display:block;height:100%;width:100%;background:var(--live);transform-origin:left;transform:scaleX(.4);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Screening Room",
+    "overview": "The page behaves like a projection room with the lights down: a warm charcoal ground, bone-white type, and moving image owning every large surface. The showreel plays in the first viewport and the work grid is made of large 16:9 frames, so the interface is the dark around the screen rather than a decorated object of its own. Density is low and calm; sections are separated by generous vertical space and single hairlines, never by boxes.\n\nEverything is one grotesk family (Schibsted Grotesk, self-hosted) carried at three weights: 400 for reading, 650 for headings, 800 for the rare display moment (wordmark, title cards for work without footage, the type study). Colour is almost entirely tonal. A single warm red-orange is reserved for things that are live: a film playing, keyboard focus, availability, progress. Its rarity is how the visitor knows something is happening.\n\nThe system rejects the decorated dark portfolio it replaced: giant slogan heroes, thumbnail-sized work, orange glows, and custom cursors.",
+    "keyCharacteristics": [
+      "Warm charcoal ground, bone-white ink, three-step tonal grey ramp for text.",
+      "One accent, used only for live state.",
+      "Square, hairline-free film frames on pure black; everything else is flat.",
+      "One grotesk family at 400 / 650 / 800 with tabular numerals for counters.",
+      "Pill-shaped controls set against square media."
+    ],
+    "rules": [
+      {
+        "name": "The Live-Only Rule",
+        "body": "Projector Ember marks state that is happening now (playing, focused, available, progressing). If an element is not live, it is not ember.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tonal Text Rule",
+        "body": "Hierarchy in text is carried by the Bone / Dust / Ash steps and weight, not by colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three-Weight Rule",
+        "body": "400 reads, 650 heads, 800 is display. No other weights, no second family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Running-Time Rule",
+        "body": "Any counter or sequence number uses tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Room Rule",
+        "body": "Nothing floats. Surfaces separate by tone or hairline; if something needs a shadow to read, it needs a different tone instead.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** give moving image every large surface; frames are 16:9 (21:9 when wide, 4:3 for the reel on phones) on Frame Black.",
+      "**Do** keep Projector Ember to live states: playing, focus, availability, progress.",
+      "**Do** separate regions with 1px Hairline rules and space, not boxes.",
+      "**Do** carry an honest label (Concept, Original, In progress) in a tag on every piece of work.",
+      "**Do** keep chrome pill-round and media square.",
+      "**Do** use the 0.16, 1, 0.3, 1 ease for reveals and honour reduced motion by stopping autoplay and transitions."
+    ],
+    "donts": [
+      "**Don't** add box shadows, glows or blurred glass; the room is flat.",
+      "**Don't** use Projector Ember as a button fill, heading colour or decorative glow.",
+      "**Don't** introduce a second typeface or weights beyond 400 / 650 / 800.",
+      "**Don't** round or border video frames.",
+      "**Don't** hide or replace the system cursor.",
+      "**Don't** shrink the work to thumbnails or lead with a giant slogan hero."
+    ]
+  }
+}
