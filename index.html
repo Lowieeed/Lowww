@@ -2,704 +2,635 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LOWWW — Motion Designer & Art Director</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lhouei Amion · Motion Designer &amp; Art Director</title>
+  <meta name="description" content="Motion design and art direction by Lhouei Jay Amion, based in Bulacan, Philippines. Concept films, title sequences and key art for games, tech and luxury brands." />
+  <meta name="theme-color" content="#121110" />
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      font-style: normal;
+      font-weight: 400 900;
+      font-display: swap;
+      src: url("assets/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      font-style: normal;
+      font-weight: 400 900;
+      font-display: swap;
+      src: url("assets/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
     :root {
-      --orange: #D85A30;
-      --bg: #080808;
-      --bg2: #0e0e0e;
-      --border: rgba(255,255,255,0.07);
-      --text: #F0EDE8;
-      --muted: rgba(240,237,232,0.4);
-      --muted2: rgba(240,237,232,0.15);
+      --ground: #121110;
+      --ground-2: #1a1917;
+      --ground-3: #22201e;
+      --line: rgba(236, 230, 220, 0.12);
+      --line-2: rgba(236, 230, 220, 0.24);
+      --ink: #ece6dc;
+      --ink-2: #aaa398;
+      --ink-3: #8a8378;
+      --live: #ff5a36;
+      --gutter: clamp(16px, 4vw, 48px);
+      --max: 1360px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      color-scheme: dark;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: "Schibsted Grotesk", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      background: var(--ground);
+      color: var(--ink);
       overflow-x: hidden;
-      cursor: none;
+      -webkit-font-smoothing: antialiased;
+      caret-color: var(--live);
     }
-    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--ink); color: var(--ground); }
+    html { scrollbar-color: var(--ground-3) var(--ground); }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--ground); }
+    ::-webkit-scrollbar-thumb { background: var(--ground-3); border: 2px solid var(--ground); border-radius: 10px; }
 
-    /* ── CURSOR ─────────────────────────── */
-    #cur { position: fixed; width: 8px; height: 8px; background: #fff; border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); mix-blend-mode: difference; transition: transform .15s; will-change: transform; }
-    * { cursor: none !important; }
+    a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--live); outline-offset: 3px; border-radius: 2px; }
+    img, video, canvas { display: block; max-width: 100%; }
+    .num { font-variant-numeric: tabular-nums; }
+    .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .skip { position: absolute; left: var(--gutter); top: -60px; z-index: 50; background: var(--ink); color: var(--ground); padding: 10px 14px; font-weight: 650; text-decoration: none; }
+    .skip:focus { top: 12px; }
 
-    /* ── NAV ────────────────────────────── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 2rem 3rem;
-      transition: padding .4s ease;
+    /* ── Header ─────────────────────────────── */
+    .site-head {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(18, 17, 16, 0.94);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
     }
-    nav.scrolled { padding: 1.2rem 3rem; }
-    .logo {
-      font-family: 'Syne', sans-serif;
-      font-size: .95rem; font-weight: 800;
-      letter-spacing: 5px; text-transform: uppercase;
+    .site-head.scrolled { border-color: var(--line); }
+    .head-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+    .wordmark { font-weight: 800; font-size: 17px; letter-spacing: 0.14em; text-decoration: none; }
+    .head-nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 36px); font-size: 15px; }
+    .head-nav a { text-decoration: none; color: var(--ink-2); transition: color 0.2s; padding-block: 10px; }
+    .head-nav a:hover { color: var(--ink); }
+    .head-nav .brief {
+      color: var(--ink); padding: 9px 16px; border: 1px solid var(--line-2); border-radius: 999px;
+      transition: border-color 0.2s, background-color 0.2s;
     }
-    .logo span { color: var(--orange); }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-    .nav-links a {
-      font-size: 10px; letter-spacing: 2.5px;
-      text-transform: uppercase; color: var(--muted);
-      transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta {
-      font-size: 10px !important; letter-spacing: 2px !important;
-      color: var(--text) !important; border-bottom: 0.5px solid var(--muted2) !important;
-      padding-bottom: 1px !important;
-      transition: border-color .2s !important;
-    }
-    .nav-cta:hover { border-color: var(--orange) !important; color: var(--orange) !important; }
+    .head-nav .brief:hover { border-color: var(--ink); background: var(--ink); color: var(--ground); }
 
-    /* ── HERO — FULLSCREEN VIDEO ─────────── */
-    .hero {
-      position: relative; height: 100vh;
-      display: flex; align-items: flex-end;
-      overflow: hidden;
+    /* ── Intro + reel ───────────────────────── */
+    .intro { padding-top: clamp(40px, 7vh, 88px); padding-bottom: clamp(24px, 4vh, 40px); display: grid; gap: 20px; grid-template-columns: 1fr; align-items: end; }
+    .intro h1 {
+      font-size: clamp(1.9rem, 1.3rem + 1.6vw, 2.6rem);
+      line-height: 1.08; font-weight: 650; letter-spacing: -0.03em;
+      max-width: 26ch; text-wrap: balance;
     }
-    .hero-video {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover; opacity: .55;
-    }
-    .hero-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(8,8,8,.5) 0%,
-        rgba(8,8,8,.2) 40%,
-        rgba(8,8,8,.85) 80%,
-        rgba(8,8,8,1) 100%
-      );
-    }
-    .hero-content {
-      position: relative; z-index: 1;
-      padding: 0 3rem 7vh;
-      width: 100%;
-      display: flex; justify-content: space-between; align-items: flex-end;
-      gap: 3rem;
-    }
-    .hero-left {}
-    .hero-tag {
-      font-size: 10px; letter-spacing: 3px;
-      text-transform: uppercase; color: var(--orange);
-      margin-bottom: 1.5rem;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .hero-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); animation: ping 2s ease infinite; }
-    @keyframes ping { 0%,100%{box-shadow:0 0 0 0 rgba(216,90,48,.4)} 50%{box-shadow:0 0 0 6px rgba(216,90,48,0)} }
-    .hero-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(3.8rem, 8vw, 7.5rem);
-      font-weight: 800; line-height: .92;
-      letter-spacing: -.03em;
-    }
-    .hero-title em { font-style: normal; color: var(--orange); }
-    .hero-right {
-      text-align: right;
-      display: flex; flex-direction: column;
-      gap: 1rem; align-items: flex-end;
-    }
-    .hero-sub {
-      font-size: .95rem; color: rgba(240,237,232,0.7);
-      max-width: 300px; line-height: 1.8; text-align: right;
-    }
-    .hero-cta {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
-      color: var(--text); border-bottom: 0.5px solid rgba(255,255,255,.2);
-      padding-bottom: 2px;
-      transition: border-color .2s, color .2s;
-    }
-    .hero-cta:hover { color: var(--orange); border-color: var(--orange); }
-
-    /* scroll hint */
-    .scroll-hint {
-      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
-      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px;
-      font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted);
-      animation: bob 2.5s ease-in-out infinite;
-    }
-    .scroll-hint::after {
-      content: ''; display: block;
-      width: 0.5px; height: 40px; background: var(--muted);
-    }
-    @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
-
-    /* ── REVEAL ─────────────────────────── */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
-    .reveal.visible { opacity: 1; transform: none; }
-    .d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .3s; }
-
-    /* ── SECTION BASE ───────────────────── */
-    section { padding: 5rem 3rem; }
-    .eyebrow {
-      font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
-      color: var(--orange); margin-bottom: .8rem;
-      display: flex; align-items: center; gap: 10px;
-    }
-    .eyebrow::before { content: ''; display: block; width: 20px; height: 0.5px; background: var(--orange); }
-    .sec-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      font-weight: 800; letter-spacing: -.02em;
-      margin-bottom: .5rem;
-    }
-    .sec-sub { font-size: 13px; color: rgba(240,237,232,0.5); max-width: 480px; line-height: 1.8; }
-
-    /* ── WORK ───────────────────────────── */
-    #work { background: var(--bg); padding-top: 5rem; }
-    .work-wrap { max-width: 880px; margin: 2.5rem auto 0; }
-    .work-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px; background: var(--border);
-      border: 0.5px solid var(--border);
-    }
-    .work-card {
-      background: var(--bg2); overflow: hidden;
-      transition: background .2s;
-    }
-    .work-card:hover { background: #111; }
-    .v-wrap { position: relative; overflow: hidden; }
-    .v-wrap video, .v-wrap .ph {
-      width: 100%; display: block;
-      aspect-ratio: 16/9; object-fit: cover;
-      max-height: 175px; background: #000;
-      transition: transform .5s cubic-bezier(.16,1,.3,1);
-    }
-    .work-card:hover .v-wrap video { transform: scale(1.04); }
-    video::-webkit-media-controls { display: none !important; }
-    video { pointer-events: none; }
-    .v-wrap { pointer-events: all; }
-
-    /* play overlay on hover */
-    .v-play {
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; transition: opacity .2s;
-      background: rgba(0,0,0,.3);
-    }
-    .v-wrap:hover .v-play { opacity: 1; }
-    .v-play-btn {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.5);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 11px; color: #fff;
-      transition: background .2s, border-color .2s;
-    }
-    .v-play-btn:hover { background: var(--orange); border-color: var(--orange); cursor: pointer; }
-
-    .card-info { padding: 1rem 1.1rem; }
-    .card-cat {
-      font-size: 9px; letter-spacing: 2px;
-      text-transform: uppercase; color: var(--orange); margin-bottom: 4px;
-    }
-    .card-name {
-      font-family: 'Syne', sans-serif;
-      font-size: .88rem; font-weight: 700;
-      color: var(--text); line-height: 1.3;
-    }
-    .card-type { font-size: 10px; color: rgba(240,237,232,0.45); margin-top: 3px; }
-
-    /* dragon card */
-    .dragon-card {
-      background: var(--bg2); overflow: hidden;
-      transition: background .2s; display: block;
-    }
-    .dragon-card:hover { background: #111; }
-    .dragon-card:hover .v-wrap video { transform: scale(1.04); }
-    .dragon-card .card-cat { color: #D4AF37; }
-    .dragon-card .card-name { color: var(--text); }
-
-    /* hbo */
-    .ph {
-      aspect-ratio: 16/9; max-height: 175px; background: #0a0a0a;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 5px;
-    }
-    .ph-text {
-      font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
-      color: rgba(255,255,255,.06); letter-spacing: 8px;
-    }
-    .ph-sub { font-size: 7px; color: var(--muted2); letter-spacing: 2.5px; text-transform: uppercase; }
-
-    /* ── SERVICES ───────────────────────── */
-    #services { background: var(--bg2); }
-    .services-list {
-      margin-top: 2.5rem;
-      border-top: 0.5px solid var(--border);
-    }
-    .service-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1.4rem 0;
-      border-bottom: 0.5px solid var(--border);
-      transition: padding .2s;
-    }
-    .service-row:hover { padding-left: .5rem; }
-    .service-row:hover .sr-num { color: var(--orange); }
-    .sr-left { display: flex; align-items: center; gap: 1.5rem; }
-    .sr-num { font-size: 11px; color: var(--muted2); letter-spacing: 1px; width: 28px; transition: color .2s; }
-    .sr-name {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1rem, 1.8vw, 1.25rem);
-      font-weight: 700; letter-spacing: -.01em;
-    }
-    .sr-tags { display: flex; gap: 6px; }
-    .sr-tag {
-      font-size: 10px; color: var(--muted2);
-      border: 0.5px solid var(--border);
-      padding: 3px 9px; letter-spacing: .5px;
+    .intro h1 span { color: var(--ink-3); }
+    .intro-side { color: var(--ink-2); font-size: 16px; max-width: 38ch; }
+    .intro-side .avail { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); margin-top: 10px; font-size: 15px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); flex: none; }
+    @media (min-width: 960px) {
+      .intro { grid-template-columns: 1fr auto; gap: 48px; }
+      .intro-side { text-align: left; }
     }
 
-    /* ── ABOUT ──────────────────────────── */
-    #about { background: var(--bg); }
-    .about-layout {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 5rem; align-items: center; margin-top: 3rem;
+    .reel { position: relative; background: #000; aspect-ratio: 16 / 9; max-height: max(320px, calc(100svh - 290px)); width: 100%; overflow: hidden; }
+    .reel video { width: 100%; height: 100%; object-fit: cover; }
+    .reel-shade { position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0)); pointer-events: none; }
+    .reel-bar {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+      padding: clamp(14px, 2.4vw, 28px);
     }
-    .about-left {}
-    .about-name {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2.5rem, 5vw, 4.5rem);
-      font-weight: 800; letter-spacing: -.03em;
-      line-height: .95; margin-bottom: 1.8rem;
+    .reel-title { min-width: 0; }
+    .reel-count { font-size: 13px; color: rgba(236,230,220,0.75); margin-bottom: 4px; }
+    .reel-name { font-size: clamp(1.1rem, 0.9rem + 1vw, 1.7rem); font-weight: 650; letter-spacing: -0.015em; line-height: 1.15; }
+    .reel-meta { font-size: 14px; color: rgba(236,230,220,0.8); }
+    .reel-name, .reel-meta { transition: clip-path 0.6s var(--ease), opacity 0.4s; clip-path: inset(0 0 0 0); }
+    .reel.swapping .reel-name, .reel.swapping .reel-meta { clip-path: inset(0 0 100% 0); opacity: 0; }
+    .reel-ctrl { display: flex; gap: 8px; flex: none; }
+    .ctrl {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(18,17,16,0.55); border: 1px solid rgba(236,230,220,0.3);
+      transition: background-color 0.2s, border-color 0.2s;
     }
-    .about-name span { color: var(--orange); }
-    .about-desc { font-size: .92rem; color: rgba(240,237,232,0.55); line-height: 2; }
-    .about-desc p + p { margin-top: 1rem; }
-    .about-desc strong { color: var(--text); font-weight: 400; }
-    .about-right {}
-    .about-facts {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 1px; background: var(--border);
-      border: 0.5px solid var(--border); margin-bottom: 2rem;
-    }
-    .fact {
-      background: var(--bg2); padding: 1.2rem 1.1rem;
-    }
-    .fact-label { font-size: 8px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
-    .fact-val { font-size: .9rem; color: var(--text); font-weight: 400; }
-    .about-avail {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
-      color: var(--muted);
-    }
-    .avail-dot { width: 6px; height: 6px; border-radius: 50%; background: #3ecf6a; animation: ping 2s ease infinite; }
+    .ctrl:hover { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+    .ctrl svg { width: 16px; height: 16px; }
+    .ctrl svg[hidden] { display: none; }
+    .reel-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(236,230,220,0.15); }
+    .reel-progress i { display: block; height: 100%; width: 100%; background: var(--live); transform-origin: left; transform: scaleX(0); }
+    .reel-fallback { position: absolute; inset: 0; display: none; place-items: center; background: var(--ground-2); color: var(--ink-3); font-size: 15px; text-align: center; padding: 24px; }
+    .reel.failed .reel-fallback { display: grid; }
 
-    /* ── CONTACT ────────────────────────── */
-    #contact { background: var(--bg2); }
-    .contact-layout {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 5rem; margin-top: 3rem; align-items: start;
-    }
-    .contact-headline {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1.8rem, 3.5vw, 3rem);
-      font-weight: 800; letter-spacing: -.02em;
-      line-height: 1.05; margin-bottom: 1.2rem;
-    }
-    .contact-headline em { font-style: normal; color: var(--orange); }
-    .contact-desc { font-size: .88rem; color: rgba(240,237,232,0.5); line-height: 1.9; margin-bottom: 1.8rem; }
-    .contact-links { display: flex; flex-direction: column; gap: .6rem; }
-    .contact-link {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 12px; color: rgba(240,237,232,0.45); letter-spacing: .3px;
-      transition: color .2s;
-    }
-    .contact-link:hover { color: var(--orange); }
-    .contact-link svg { width: 12px; height: 12px; flex-shrink: 0; }
-    .form { display: flex; flex-direction: column; gap: 6px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .form input, .form textarea {
-      width: 100%; padding: 11px 13px;
-      background: var(--bg); border: 0.5px solid var(--border);
-      color: var(--text); font-family: 'Inter', sans-serif; font-size: 12px;
-      outline: none; transition: border-color .2s;
-    }
-    .form input:focus, .form textarea:focus { border-color: var(--orange); }
-    .form input::placeholder, .form textarea::placeholder { color: var(--muted2); }
-    .form textarea { height: 110px; resize: vertical; }
-    .form-btn {
-      align-self: flex-start; margin-top: 4px;
-      padding: 11px 28px; background: var(--orange); color: #fff;
-      font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
-      border: none; cursor: pointer; transition: background .2s;
-    }
-    .form-btn:hover { background: #993C1D; }
+    /* ── Sections ───────────────────────────── */
+    .section { padding-block: clamp(72px, 11vw, 136px) 0; }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: clamp(24px, 3vw, 40px); }
+    .sec-head h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; }
+    .sec-head p { color: var(--ink-3); font-size: 15px; }
 
-    /* ── POPUP ──────────────────────────── */
-    #popup { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.85); align-items: center; justify-content: center; }
-    .popup-box { background: var(--bg2); border: 0.5px solid rgba(255,255,255,.08); padding: 2.5rem 2rem; max-width: 320px; width: 90%; text-align: center; }
-    .popup-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--orange); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
-    .popup-title { font-family: 'Syne', sans-serif; font-size: .95rem; font-weight: 800; margin-bottom: .4rem; }
-    .popup-sub { font-size: 12px; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
-    .popup-close { padding: 9px 24px; background: var(--orange); color: #fff; font-size: 11px; border: none; cursor: pointer; }
-
-    /* ── FOOTER ─────────────────────────── */
-    footer {
-      padding: 1.8rem 3rem;
-      border-top: 0.5px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    /* ── Work grid ──────────────────────────── */
+    .grid { display: grid; grid-template-columns: 1fr; gap: clamp(40px, 5vw, 56px) clamp(16px, 2vw, 28px); }
+    @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } .tile.wide { grid-column: 1 / -1; } }
+    .tile { min-width: 0; }
+    .tile-media {
+      position: relative; display: block; width: 100%;
+      aspect-ratio: 16 / 9; background: #000; overflow: hidden; text-align: left;
     }
-    .footer-logo { font-family: 'Syne', sans-serif; font-size: .95rem; font-weight: 800; letter-spacing: 4px; }
-    .footer-logo span { color: var(--orange); }
-    .footer-copy { font-size: 10px; color: var(--muted); letter-spacing: .5px; }
-    .footer-links { display: flex; gap: 1.5rem; }
-    .footer-links a { font-size: 9px; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; transition: color .2s; }
-    .footer-links a:hover { color: var(--orange); }
-
-    /* ── RESPONSIVE ─────────────────────── */
-    @media (max-width: 900px) {
-      nav { padding: 1.4rem 1.5rem; }
-      nav.scrolled { padding: 1rem 1.5rem; }
-      section { padding: 5rem 1.5rem; }
-      .hero-content { padding: 0 1.5rem 5vh; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
-      .hero-right { text-align: left; align-items: flex-start; }
-      .hero-sub { text-align: left; }
-      .work-grid { grid-template-columns: 1fr 1fr; }
-      .about-layout, .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-      .form-row { grid-template-columns: 1fr; }
-      footer { flex-direction: column; text-align: center; padding: 1.5rem; }
-      .nav-links li:nth-child(n+3) { display: none; }
+    .tile.wide .tile-media { aspect-ratio: 21 / 9; }
+    .tile-media video, .tile-media canvas { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+    .tile:hover .tile-media video { transform: scale(1.02); }
+    .tile-state {
+      position: absolute; left: 14px; top: 14px;
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 13px; padding: 5px 11px 5px 9px; border-radius: 999px;
+      background: rgba(18,17,16,0.7); color: var(--ink);
+      transition: opacity 0.3s;
     }
+    .tile-state svg { width: 12px; height: 12px; }
+    .tile-state .dot { display: none; }
+    .tile.playing .tile-state .dot { display: block; }
+    .tile.playing .tile-state svg { display: none; }
+    .tile-info { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding-top: 16px; }
+    .tile-info h3 { font-size: 1.2rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; }
+    .tile-info .who { color: var(--ink-2); font-size: 15px; grid-column: 1; }
+    .tile-info .tag { grid-column: 2; grid-row: 1 / span 2; align-self: start; font-size: 13px; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+
+    /* Title cards for work without footage yet */
+    .card-title {
+      position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+      padding: clamp(18px, 3vw, 36px); background: var(--ground-2);
+    }
+    .card-title strong { font-size: clamp(2.2rem, 1.2rem + 4vw, 5.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.9; color: var(--ink); }
+    .card-title small { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+
+    /* ── Services ───────────────────────────── */
+    .services { display: grid; grid-template-columns: 1fr; }
+    @media (min-width: 760px) { .services { grid-template-columns: 1fr 1fr; column-gap: clamp(24px, 4vw, 64px); } }
+    .svc { padding: 22px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+    @media (min-width: 760px) { .svc:nth-child(-n+2) { padding-top: 4px; } }
+    .svc:first-child { padding-top: 4px; }
+    .svc h3 { font-size: 1.2rem; font-weight: 650; letter-spacing: -0.01em; }
+    .svc p { color: var(--ink-2); font-size: 15px; }
+
+    /* ── About ──────────────────────────────── */
+    .about { display: grid; gap: clamp(32px, 5vw, 80px); grid-template-columns: 1fr; }
+    @media (min-width: 960px) { .about { grid-template-columns: 1.15fr 1fr; } }
+    .about-copy p { font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem); line-height: 1.55; max-width: 36ch; color: var(--ink-2); }
+    .about-copy p + p { margin-top: 1em; }
+    .about-copy strong { color: var(--ink); font-weight: 400; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); align-self: start; }
+    @media (min-width: 960px) { .facts { border-top: 0; } .facts div:nth-child(-n+2) { padding-top: 4px; } }
+    .facts div { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .facts div:nth-child(odd) { padding-right: 16px; }
+    .facts dt { font-size: 14px; color: var(--ink-3); }
+    .facts dd { font-size: 16px; margin-top: 2px; }
+
+    /* ── Contact ────────────────────────────── */
+    .contact { display: grid; gap: clamp(40px, 6vw, 96px); grid-template-columns: 1fr; }
+    @media (min-width: 960px) { .contact { grid-template-columns: 1fr 1fr; } }
+    .contact-lead p { color: var(--ink-2); max-width: 40ch; }
+    .big-mail {
+      display: inline-block; margin-top: 20px;
+      font-size: clamp(1.3rem, 0.8rem + 2.4vw, 2.6rem); font-weight: 650; letter-spacing: -0.025em; line-height: 1.1;
+      text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 0.18em;
+      overflow-wrap: anywhere; transition: text-decoration-color 0.2s;
+    }
+    .big-mail:hover { text-decoration-color: var(--ink); }
+    .socials { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px; font-size: 15px; }
+    .socials a { color: var(--ink-2); text-decoration: none; padding-block: 8px; }
+    .socials a:hover { color: var(--ink); text-decoration: underline; }
+
+    .form { display: grid; gap: 16px; }
+    .form .row { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 560px) { .form .row { grid-template-columns: 1fr 1fr; } }
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 14px; color: var(--ink-2); }
+    .field input, .field textarea {
+      width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+      background: var(--ground-2); border: 1px solid var(--line); border-radius: 4px;
+      padding: 12px 14px; transition: border-color 0.2s, background-color 0.2s;
+    }
+    .field textarea { min-height: 140px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: var(--ink-3); }
+    .field input:hover, .field textarea:hover { border-color: var(--line-2); }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--live); background: var(--ground-3); }
+    .form-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .send {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 24px; border-radius: 999px; background: var(--ink); color: var(--ground);
+      font-weight: 650; font-size: 16px; transition: background-color 0.2s, opacity 0.2s;
+    }
+    .send:hover { background: #fff; }
+    .send[disabled] { opacity: 0.55; cursor: progress; }
+    .send svg { width: 16px; height: 16px; }
+    .form-status { font-size: 15px; color: var(--ink-2); }
+    .form-status.ok { color: var(--ink); }
+    .form-status.err { color: #ff8a70; }
+
+    /* ── Footer ─────────────────────────────── */
+    .site-foot { margin-top: clamp(96px, 12vw, 160px); border-top: 1px solid var(--line); }
+    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 28px; font-size: 14px; color: var(--ink-3); }
+    .foot-row a { color: var(--ink-2); text-decoration: none; }
+    .foot-row a:hover { color: var(--ink); }
+
     @media (max-width: 560px) {
-      .hero-title { font-size: clamp(2.4rem, 11vw, 3rem); }
-      .work-grid { grid-template-columns: 1fr; }
+      .head-nav .hide-sm { display: none; }
+      .reel { aspect-ratio: 4 / 3; }
+      .reel-meta { font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
+<a class="skip" href="#work">Skip to work</a>
 
-<!-- CURSOR -->
-<div id="cur"></div>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="#" class="logo">LOW<span>WW</span></a>
-  <ul class="nav-links">
-    <li><a href="#work">Work</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<div class="hero">
-  <video class="hero-video" autoplay muted loop playsinline
-    src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4">
-  </video>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="hero-left">
-      <div class="hero-tag"><span class="hero-dot"></span> Open to Briefs</div>
-      <h1 class="hero-title">Motion.<br>Crafted<br><em>Frame</em><br>by Frame.</h1>
-    </div>
-    <div class="hero-right">
-      <p class="hero-sub">Cinematic art direction and motion design for gaming studios, tech brands, and agencies that demand premium.</p>
-      <a href="#work" class="hero-cta">View Work →</a>
-    </div>
+<header class="site-head" id="head">
+  <div class="wrap head-row">
+    <a href="#top" class="wordmark" aria-label="LOWWW, back to top">LOWWW</a>
+    <nav class="head-nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about" class="hide-sm">About</a>
+      <a href="#contact" class="brief">Start a brief</a>
+    </nav>
   </div>
-  <div class="scroll-hint">Scroll</div>
-</div>
+</header>
 
-<!-- WORK -->
-<section id="work">
-  <p class="eyebrow reveal">Selected Work</p>
-  <h2 class="sec-title reveal d1">Featured Projects</h2>
-  <p class="sec-sub reveal d2">Cinematic motion and commercial work — every project built for impact.</p>
-
-  <div class="work-wrap">
-    <div class="work-grid">
-
-      <!-- Lamborghini -->
-      <div class="work-card reveal">
-        <div class="v-wrap">
-          <video id="v1" src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" loop muted playsinline></video>
-          <div class="v-play"><div class="v-play-btn" onclick="toggleV('v1',this)">▶</div></div>
-        </div>
-        <div class="card-info">
-          <div class="card-cat">Luxury Automotive</div>
-          <div class="card-name">Lamborghini — Dark Reveal</div>
-          <div class="card-type">Commercial Film · AI Generated</div>
-        </div>
-      </div>
-
-      <!-- Apple -->
-      <div class="work-card reveal d1">
-        <div class="v-wrap">
-          <video id="v2" src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_212105_3cb2c637-dbaa-400f-8f6c-c08bdff71f8c.mp4" loop muted playsinline></video>
-          <div class="v-play"><div class="v-play-btn" onclick="toggleV('v2',this)">▶</div></div>
-        </div>
-        <div class="card-info">
-          <div class="card-cat">Technology</div>
-          <div class="card-name">Apple — Particle Brand Film</div>
-          <div class="card-type">Brand Visual · AI Generated</div>
-        </div>
-      </div>
-
-      <!-- Red Bull -->
-      <div class="work-card reveal d2">
-        <div class="v-wrap">
-          <video id="v3" src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_221335_d019a58d-2a31-45f1-b888-64242bfb83ef.mp4" loop muted playsinline></video>
-          <div class="v-play"><div class="v-play-btn" onclick="toggleV('v3',this)">▶</div></div>
-        </div>
-        <div class="card-info">
-          <div class="card-cat">Sports & Energy</div>
-          <div class="card-name">Red Bull — Kinetic Energy Ad</div>
-          <div class="card-type">Product Ad · AI Generated</div>
-        </div>
-      </div>
-
-      <!-- Dragon Emperor -->
-      <a href="dragon-emperor.html" class="dragon-card reveal d1">
-        <div class="v-wrap">
-          <video id="v4" src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" loop muted playsinline></video>
-          <div class="v-play"><div class="v-play-btn" onclick="event.preventDefault();toggleV('v4',this)">▶</div></div>
-        </div>
-        <div class="card-info">
-          <div class="card-cat">Gaming · Skin Launch</div>
-          <div class="card-name">Dragon Emperor — Trailer</div>
-          <div class="card-type">Cinematic Trailer · AI Generated</div>
-        </div>
-      </a>
-
-      <!-- HBO -->
-      <div class="work-card reveal d2">
-        <div class="v-wrap">
-          <div class="ph">
-            <div class="ph-text">HBO</div>
-            <div class="ph-sub">Coming Soon</div>
-          </div>
-        </div>
-        <div class="card-info">
-          <div class="card-cat">Entertainment</div>
-          <div class="card-name">HBO — "The Eye" Title Sequence</div>
-          <div class="card-type">Motion Design · In Production</div>
-        </div>
-      </div>
-
+<main id="top">
+  <section class="wrap intro" aria-labelledby="intro-title">
+    <h1 id="intro-title">Lhouei Amion makes motion for games, tech and luxury brands. <span>Directed frame by frame.</span></h1>
+    <div class="intro-side">
+      <p>Motion designer and art director in Bulacan, Philippines. Concept films, title sequences and key art.</p>
+      <p class="avail"><span class="dot" aria-hidden="true"></span>Open to briefs</p>
     </div>
+  </section>
+
+  <div class="wrap">
+    <figure class="reel" id="reel" aria-label="Showreel">
+      <video id="reel-video" muted playsinline preload="metadata" aria-hidden="true"></video>
+      <div class="reel-fallback">The film could not load. Try refreshing, or browse the work below.</div>
+      <div class="reel-shade"></div>
+      <figcaption class="reel-bar">
+        <div class="reel-title" aria-live="polite">
+          <p class="reel-count num" id="reel-count">01 / 02</p>
+          <p class="reel-name" id="reel-name">Particle Brand Film</p>
+          <p class="reel-meta" id="reel-meta">Apple · Brand visual · AI generated · Concept</p>
+        </div>
+        <div class="reel-ctrl">
+          <button class="ctrl" id="reel-play" type="button" aria-label="Pause showreel">
+            <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="pause"><rect x="3.5" y="2.5" width="3" height="11" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" fill="currentColor"/></svg>
+            <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="play" hidden><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+          </button>
+          <button class="ctrl" id="reel-next" type="button" aria-label="Next film">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5v11l7.5-5.5zM11.5 2.5h2v11h-2z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </figcaption>
+      <div class="reel-progress" aria-hidden="true"><i id="reel-progress"></i></div>
+    </figure>
   </div>
-</section>
 
-<!-- SERVICES -->
-<section id="services">
-  <p class="eyebrow reveal">Discipline</p>
-  <h2 class="sec-title reveal d1">What I Deliver</h2>
-  <div class="services-list reveal d2">
-    <div class="service-row">
-      <div class="sr-left">
-        <span class="sr-num">01</span>
-        <span class="sr-name">Creative Direction</span>
-      </div>
-      <div class="sr-tags">
-        <span class="sr-tag">Concept</span><span class="sr-tag">Storyboard</span><span class="sr-tag">Art Direction</span>
-      </div>
+  <section class="wrap section" id="work" aria-labelledby="work-title">
+    <div class="sec-head">
+      <h2 id="work-title">Work</h2>
+      <p>Concept pieces and studies, 2026</p>
     </div>
-    <div class="service-row">
-      <div class="sr-left">
-        <span class="sr-num">02</span>
-        <span class="sr-name">Motion Graphics</span>
-      </div>
-      <div class="sr-tags">
-        <span class="sr-tag">Title Sequences</span><span class="sr-tag">Brand Animation</span>
-      </div>
-    </div>
-    <div class="service-row">
-      <div class="sr-left">
-        <span class="sr-num">03</span>
-        <span class="sr-name">Cinematic Asset Production</span>
-      </div>
-      <div class="sr-tags">
-        <span class="sr-tag">Key Art</span><span class="sr-tag">VFX Plates</span>
-      </div>
-    </div>
-    <div class="service-row">
-      <div class="sr-left">
-        <span class="sr-num">04</span>
-        <span class="sr-name">Advanced Compositing</span>
-      </div>
-      <div class="sr-tags">
-        <span class="sr-tag">Multi-Layer</span><span class="sr-tag">Color Grade</span>
-      </div>
-    </div>
-    <div class="service-row">
-      <div class="sr-left">
-        <span class="sr-num">05</span>
-        <span class="sr-name">Post-Production</span>
-      </div>
-      <div class="sr-tags">
-        <span class="sr-tag">Sound Sync</span><span class="sr-tag">Platform Delivery</span>
-      </div>
-    </div>
-    <div class="service-row">
-      <div class="sr-left">
-        <span class="sr-num">06</span>
-        <span class="sr-name">Campaign Art Direction</span>
-      </div>
-      <div class="sr-tags">
-        <span class="sr-tag">Gaming</span><span class="sr-tag">Luxury</span><span class="sr-tag">Tech</span>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ABOUT -->
-<section id="about">
-  <p class="eyebrow reveal">About</p>
-  <div class="about-layout">
-    <div class="about-left reveal d1">
-      <h2 class="about-name">Lhouei<br>Jay<br><span>Amion.</span></h2>
-      <div class="about-desc">
+    <div class="grid">
+      <article class="tile" data-video>
+        <button class="tile-media" type="button" aria-label="Play Kinetic Energy Ad">
+          <video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_221335_d019a58d-2a31-45f1-b888-64242bfb83ef.mp4#t=0.1" muted loop playsinline preload="metadata"></video>
+          <span class="tile-state"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span class="dot" aria-hidden="true"></span><span class="state-label">Play</span></span>
+        </button>
+        <div class="tile-info">
+          <h3>Kinetic Energy Ad</h3>
+          <p class="who">Red Bull · Product ad · AI generated</p>
+          <span class="tag">Concept</span>
+        </div>
+      </article>
+
+      <article class="tile" data-video>
+        <button class="tile-media" type="button" aria-label="Play Particle Brand Film">
+          <video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_212105_3cb2c637-dbaa-400f-8f6c-c08bdff71f8c.mp4#t=0.1" muted loop playsinline preload="metadata"></video>
+          <span class="tile-state"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span class="dot" aria-hidden="true"></span><span class="state-label">Play</span></span>
+        </button>
+        <div class="tile-info">
+          <h3>Particle Brand Film</h3>
+          <p class="who">Apple · Brand visual · AI generated</p>
+          <span class="tag">Concept</span>
+        </div>
+      </article>
+
+      <article class="tile wide" id="study-tile">
+        <button class="tile-media" type="button" aria-label="Pause Frame by Frame study">
+          <canvas id="study" aria-hidden="true"></canvas>
+          <span class="tile-state"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span class="dot" aria-hidden="true"></span><span class="state-label">Live</span></span>
+        </button>
+        <div class="tile-info">
+          <h3>Frame by Frame</h3>
+          <p class="who">Slit-scan type study · real-time code, made for this site</p>
+          <span class="tag">Original</span>
+        </div>
+      </article>
+
+      <!-- Dragon Emperor: put its video URL in data-src and it plays like the others. -->
+      <article class="tile" data-video data-src="">
+        <button class="tile-media" type="button" aria-label="Dragon Emperor trailer, video coming soon">
+          <span class="card-title"><strong>Dragon<br />Emperor</strong><small>Trailer video coming soon</small></span>
+        </button>
+        <div class="tile-info">
+          <h3>Dragon Emperor Trailer</h3>
+          <p class="who">Gaming · Skin launch · AI generated</p>
+          <span class="tag">Concept</span>
+        </div>
+      </article>
+
+      <article class="tile">
+        <div class="tile-media" role="img" aria-label="The Eye, concept title sequence in progress">
+          <span class="card-title"><strong>The Eye</strong><small>Concept title sequence, in progress</small></span>
+        </div>
+        <div class="tile-info">
+          <h3>“The Eye” Title Sequence</h3>
+          <p class="who">HBO · Title sequence · In progress</p>
+          <span class="tag">Concept</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="services" aria-labelledby="svc-title">
+    <div class="sec-head">
+      <h2 id="svc-title">What I do</h2>
+      <p>From first frame to final delivery</p>
+    </div>
+    <div class="services">
+      <div class="svc"><h3>Creative direction</h3><p>Concept, storyboard, art direction</p></div>
+      <div class="svc"><h3>Motion graphics</h3><p>Title sequences, brand animation</p></div>
+      <div class="svc"><h3>Cinematic asset production</h3><p>Key art, VFX plates</p></div>
+      <div class="svc"><h3>Advanced compositing</h3><p>Multi-layer comps, colour grade</p></div>
+      <div class="svc"><h3>Post-production</h3><p>Sound sync, platform delivery</p></div>
+      <div class="svc"><h3>Campaign art direction</h3><p>Gaming, luxury, tech</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="about" aria-labelledby="about-title">
+    <div class="sec-head">
+      <h2 id="about-title">About</h2>
+      <p>Lhouei Jay P. Amion</p>
+    </div>
+    <div class="about">
+      <div class="about-copy">
         <p>Motion designer and art director based in the <strong>Philippines</strong>, focused on cinematic visuals that make brands impossible to ignore.</p>
-        <p>My work lives at the intersection of <strong>storytelling and visual impact</strong>. Every project starts with a narrative — a reason for each frame to exist.</p>
-        <p>I work with <strong>gaming studios, tech brands, and creative agencies</strong> that care about the impression they leave behind.</p>
+        <p>My work lives where <strong>storytelling meets visual impact</strong>. Every project starts with a narrative, a reason for each frame to exist.</p>
+        <p>I work with <strong>gaming studios, tech brands and creative agencies</strong> that care about the impression they leave behind.</p>
       </div>
+      <dl class="facts">
+        <div><dt>Based in</dt><dd>CSJDM, Bulacan, PH</dd></div>
+        <div><dt>Availability</dt><dd>Open to briefs</dd></div>
+        <div><dt>Education</dt><dd>BS Info Tech, BulSU</dd></div>
+        <div><dt>Focus</dt><dd>Motion, gaming, luxury</dd></div>
+      </dl>
     </div>
-    <div class="about-right reveal d2">
-      <div class="about-facts">
-        <div class="fact"><div class="fact-label">Location</div><div class="fact-val">CSJDM, Bulacan · PH</div></div>
-        <div class="fact"><div class="fact-label">Availability</div><div class="fact-val">Open for Briefs</div></div>
-        <div class="fact"><div class="fact-label">Education</div><div class="fact-val">BS Info Tech · BulSU</div></div>
-        <div class="fact"><div class="fact-label">Focus</div><div class="fact-val">Motion · Gaming · Luxury</div></div>
-      </div>
-      <div class="about-avail">
-        <span class="avail-dot"></span>
-        Open to Briefs — 2025
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <p class="eyebrow reveal">Let's Work</p>
-  <h2 class="sec-title reveal d1">Start a Brief</h2>
-  <div class="contact-layout">
-    <div class="reveal d2">
-      <h3 class="contact-headline">Ready to create something <em>unforgettable?</em></h3>
-      <p class="contact-desc">Open to commercial projects, gaming campaigns, brand films, and creative collaborations.</p>
-      <div class="contact-links">
-        <a href="mailto:lhoueijayamion@gmail.com" class="contact-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          lhoueijayamion@gmail.com
-        </a>
-        <a href="https://www.instagram.com/xzxzbczbz/" target="_blank" class="contact-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-          @xzxzbczbz
-        </a>
-        <a href="https://www.facebook.com/mamalhouei" target="_blank" class="contact-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
-          facebook.com/mamalhouei
-        </a>
-        <a href="https://github.com/Lowieeed" target="_blank" class="contact-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-          github.com/Lowieeed
-        </a>
-      </div>
+  <section class="wrap section" id="contact" aria-labelledby="contact-title">
+    <div class="sec-head">
+      <h2 id="contact-title">Start a brief</h2>
+      <p>Email or form, whichever is easier</p>
     </div>
-    <div class="reveal d3">
-      <form id="contact-form" class="form">
-        <div class="form-row">
-          <input type="text" id="fname" placeholder="Your name" required />
-          <input type="email" id="femail" placeholder="Your email" required />
+    <div class="contact">
+      <div class="contact-lead">
+        <p>Open to commercial projects, gaming campaigns, brand films and creative collaborations. Write directly, or use the form.</p>
+        <a class="big-mail" href="mailto:lhoueijayamion@gmail.com">lhoueijayamion@gmail.com</a>
+        <div class="socials">
+          <a href="https://www.instagram.com/xzxzbczbz/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/mamalhouei" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://github.com/Lowieeed" target="_blank" rel="noopener">GitHub</a>
         </div>
-        <input type="text" id="fproject" placeholder="Project type" />
-        <textarea id="fmessage" placeholder="Tell me about your project..." required></textarea>
-        <button type="submit" class="form-btn" id="submit-btn">Send Message →</button>
+      </div>
+
+      <form id="contact-form" class="form" novalidate>
+        <div class="row">
+          <div class="field"><label for="fname">Name</label><input id="fname" name="name" type="text" autocomplete="name" required /></div>
+          <div class="field"><label for="femail">Email</label><input id="femail" name="email" type="email" autocomplete="email" required /></div>
+        </div>
+        <div class="field"><label for="fproject">Project type</label><input id="fproject" name="project" type="text" placeholder="Trailer, brand film, title sequence…" /></div>
+        <div class="field"><label for="fmessage">About the project</label><textarea id="fmessage" name="message" placeholder="Timeline, budget range, where it will run" required></textarea></div>
+        <div class="form-foot">
+          <button type="submit" class="send" id="send">Send brief
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
       </form>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- POPUP -->
-<div id="popup">
-  <div class="popup-box">
-    <div class="popup-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" style="width:18px;height:18px;"><path d="M5 13l4 4L19 7"/></svg>
-    </div>
-    <p class="popup-title">Message Sent!</p>
-    <p class="popup-sub">Thanks for reaching out. I'll get back to you as soon as possible.</p>
-    <button class="popup-close" onclick="document.getElementById('popup').style.display='none'">Got it</button>
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">LOW<span>WW</span></div>
-  <p class="footer-copy">© 2025 Lhouei Jay P. Amion · Motion Designer & Art Director</p>
-  <div class="footer-links">
-    <a href="https://www.instagram.com/xzxzbczbz/" target="_blank">Instagram</a>
-    <a href="https://www.facebook.com/mamalhouei" target="_blank">Facebook</a>
-    <a href="mailto:lhoueijayamion@gmail.com">Email</a>
-    <a href="https://github.com/Lowieeed" target="_blank">GitHub</a>
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <span>© <span id="year">2026</span> Lhouei Jay P. Amion</span>
+    <span>Brand pieces are self-initiated concepts, not commissioned work.</span>
+    <a href="#top">Back to top</a>
   </div>
 </footer>
 
 <script>
-/* CURSOR */
-const cur = document.getElementById('cur');
-document.addEventListener('mousemove', e => {
-  cur.style.left = e.clientX + 'px';
-  cur.style.top  = e.clientY + 'px';
-});
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-/* NAV SCROLL */
-window.addEventListener('scroll', () => {
-  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
-});
+  /* Header hairline on scroll */
+  const head = document.getElementById('head');
+  const onScroll = () => head.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-/* SCROLL REVEAL */
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  /* ── Showreel ───────────────────────────── */
+  const films = [
+    { src: 'https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_212105_3cb2c637-dbaa-400f-8f6c-c08bdff71f8c.mp4', name: 'Particle Brand Film', meta: 'Apple · Brand visual · AI generated · Concept' },
+    { src: 'https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_221335_d019a58d-2a31-45f1-b888-64242bfb83ef.mp4', name: 'Kinetic Energy Ad', meta: 'Red Bull · Product ad · AI generated · Concept' }
+  ];
+  const reel = document.getElementById('reel');
+  const rv = document.getElementById('reel-video');
+  const playBtn = document.getElementById('reel-play');
+  const bar = document.getElementById('reel-progress');
+  const pad = n => String(n).padStart(2, '0');
+  let idx = 0, userPaused = reduce;
 
-/* VIDEO HOVER AUTOPLAY on row hover */
-document.querySelectorAll('.work-row').forEach(row => {
-  const vid = row.querySelector('video');
-  if (!vid) return;
-  row.addEventListener('mouseenter', () => vid.play());
-  row.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
-});
+  function setPlayIcon(playing) {
+    playBtn.querySelector('[data-icon=pause]').hidden = !playing;
+    playBtn.querySelector('[data-icon=play]').hidden = playing;
+    playBtn.setAttribute('aria-label', playing ? 'Pause showreel' : 'Play showreel');
+  }
+  function load(i) {
+    idx = (i + films.length) % films.length;
+    const f = films[idx];
+    reel.classList.add('swapping'); reel.classList.remove('failed');
+    setTimeout(() => {
+      document.getElementById('reel-count').textContent = pad(idx + 1) + ' / ' + pad(films.length);
+      document.getElementById('reel-name').textContent = f.name;
+      document.getElementById('reel-meta').textContent = f.meta;
+      reel.classList.remove('swapping');
+    }, reduce ? 0 : 280);
+    rv.src = f.src + (userPaused ? '#t=0.1' : '');
+    bar.style.transform = 'scaleX(0)';
+    if (!userPaused) rv.play().catch(() => setPlayIcon(false));
+  }
+  rv.addEventListener('play', () => setPlayIcon(true));
+  rv.addEventListener('pause', () => setPlayIcon(false));
+  rv.addEventListener('ended', () => load(idx + 1));
+  rv.addEventListener('error', () => reel.classList.add('failed'));
+  rv.addEventListener('timeupdate', () => {
+    if (rv.duration) bar.style.transform = 'scaleX(' + (rv.currentTime / rv.duration) + ')';
+  });
+  rv.addEventListener('contextmenu', e => e.preventDefault());
+  playBtn.addEventListener('click', () => {
+    if (rv.paused) { userPaused = false; rv.play(); } else { userPaused = true; rv.pause(); }
+  });
+  document.getElementById('reel-next').addEventListener('click', () => load(idx + 1));
+  // Pause the reel when it scrolls out of view; resume if the visitor had not paused it.
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) { if (!rv.paused) rv.pause(); }
+    else if (!userPaused && rv.paused) rv.play().catch(() => {});
+  }, { threshold: 0.25 }).observe(reel);
+  setPlayIcon(!userPaused);
+  load(0);
 
-/* RIGHT CLICK BLOCK */
-document.querySelectorAll('video').forEach(v => v.addEventListener('contextmenu', e => e.preventDefault()));
-
-/* CONTACT FORM */
-document.getElementById('contact-form').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const btn = document.getElementById('submit-btn');
-  btn.textContent = 'Sending...'; btn.disabled = true;
-  try {
-    const res = await fetch('https://formspree.io/f/xpqekaod', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        name: document.getElementById('fname').value,
-        email: document.getElementById('femail').value,
-        project: document.getElementById('fproject').value,
-        message: document.getElementById('fmessage').value
-      })
+  /* ── Work tiles: hover to preview on desktop, tap to toggle anywhere ── */
+  document.querySelectorAll('.tile[data-video]').forEach(tile => {
+    const btn = tile.querySelector('.tile-media');
+    let v = tile.querySelector('video');
+    const late = tile.dataset.src;
+    if (!v && late) {
+      v = document.createElement('video');
+      Object.assign(v, { src: late + '#t=0.1', muted: true, loop: true, playsInline: true, preload: 'metadata' });
+      btn.querySelector('.card-title')?.remove();
+      btn.prepend(v);
+      btn.setAttribute('aria-label', 'Play ' + tile.querySelector('h3').textContent);
+    }
+    if (!v) { btn.disabled = true; btn.style.cursor = 'default'; return; }
+    const label = tile.querySelector('.state-label');
+    const title = tile.querySelector('h3').textContent;
+    v.addEventListener('contextmenu', e => e.preventDefault());
+    const sync = () => {
+      const on = !v.paused;
+      tile.classList.toggle('playing', on);
+      if (label) label.textContent = on ? 'Playing' : 'Play';
+      btn.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + title);
+    };
+    v.addEventListener('play', sync); v.addEventListener('pause', sync);
+    let pinned = false;
+    btn.addEventListener('click', () => {
+      if (v.paused) { pinned = true; v.play().catch(() => {}); }
+      else { pinned = false; v.pause(); }
     });
-    if (res.ok) { document.getElementById('popup').style.display = 'flex'; this.reset(); }
-    else alert('Something went wrong. Please try again.');
-  } catch { alert('Something went wrong. Please try again.'); }
-  btn.textContent = 'Send Message →'; btn.disabled = false;
-});
+    if (canHover && !reduce) {
+      tile.addEventListener('mouseenter', () => v.play().catch(() => {}));
+      tile.addEventListener('mouseleave', () => { if (!pinned) v.pause(); });
+    }
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting && !v.paused) { pinned = false; v.pause(); } }, { threshold: 0 }).observe(tile);
+  });
+
+  /* ── Frame by Frame: original slit-scan type study ── */
+  const cv = document.getElementById('study');
+  const studyTile = document.getElementById('study-tile');
+  const studyBtn = studyTile.querySelector('.tile-media');
+  const studyLabel = studyTile.querySelector('.state-label');
+  const ctx = cv.getContext('2d');
+  const off = document.createElement('canvas');
+  const octx = off.getContext('2d');
+  let W = 0, H = 0, dpr = 1, running = false, visible = false, stopped = reduce, raf = 0, t0 = performance.now();
+
+  function setup() {
+    const r = cv.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(r.width * dpr)); H = Math.max(1, Math.round(r.height * dpr));
+    cv.width = W; cv.height = H; off.width = W; off.height = H;
+    octx.fillStyle = '#121110'; octx.fillRect(0, 0, W, H);
+    octx.fillStyle = '#ece6dc';
+    const size = H * 0.3;
+    octx.font = '800 ' + size + 'px "Schibsted Grotesk", system-ui, sans-serif';
+    octx.textBaseline = 'alphabetic';
+    const x = W * 0.07;
+    octx.letterSpacing = (-0.04 * size) + 'px';
+    octx.fillText('FRAME', x, H * 0.47);
+    octx.fillText('BY FRAME', x, H * 0.47 + size * 0.92);
+  }
+  function draw(now) {
+    const t = (now - t0) / 1000;
+    ctx.fillStyle = '#121110'; ctx.fillRect(0, 0, W, H);
+    const slice = Math.max(2, Math.round(3 * dpr));
+    const sweep = (t * 0.22) % 1.4 - 0.2; // a band travelling down the frame
+    for (let y = 0; y < H; y += slice) {
+      const p = y / H;
+      const near = Math.exp(-Math.pow((p - sweep) / 0.11, 2));
+      const dx = (Math.sin(p * 22 + t * 2.1) * 0.5 + Math.sin(p * 7 - t * 1.3) * 0.5) * W * 0.045 * (0.15 + near);
+      ctx.drawImage(off, 0, y, W, slice, dx, y, W, slice);
+    }
+    // Tally line: the one accent, tracking the sweep
+    const ly = Math.round(Math.min(Math.max(sweep, 0), 1) * H);
+    ctx.fillStyle = 'rgba(255, 90, 54, 0.9)';
+    ctx.fillRect(0, ly, W, Math.max(1, Math.round(dpr)));
+  }
+  function loop(now) { draw(now); raf = running ? requestAnimationFrame(loop) : 0; }
+  function syncStudy() {
+    const should = visible && !stopped;
+    if (should && !running) { running = true; raf = requestAnimationFrame(loop); }
+    if (!should && running) { running = false; cancelAnimationFrame(raf); }
+    studyTile.classList.toggle('playing', should);
+    studyLabel.textContent = stopped ? 'Play' : 'Live';
+    studyBtn.setAttribute('aria-label', (stopped ? 'Play' : 'Pause') + ' Frame by Frame study');
+  }
+  studyBtn.addEventListener('click', () => { stopped = !stopped; syncStudy(); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; syncStudy(); }, { threshold: 0.1 }).observe(cv);
+  const init = () => { setup(); draw(t0 + 2600); syncStudy(); };
+  (document.fonts ? document.fonts.load('800 40px "Schibsted Grotesk"') : Promise.resolve()).then(init, init);
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { setup(); draw(performance.now()); }, 150); });
+
+  /* ── Contact form (Formspree) ───────────── */
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  const send = document.getElementById('send');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    status.className = 'form-status';
+    const missing = [...form.querySelectorAll('[required]')].find(f => !f.value.trim() || !f.checkValidity());
+    if (missing) {
+      status.textContent = missing.type === 'email' && missing.value ? 'That email address looks incomplete.' : 'Please fill in ' + form.querySelector('label[for=' + missing.id + ']').textContent.toLowerCase() + '.';
+      status.classList.add('err'); missing.focus(); return;
+    }
+    send.disabled = true; status.textContent = 'Sending…';
+    try {
+      const res = await fetch('https://formspree.io/f/xpqekaod', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      if (!res.ok) throw new Error();
+      form.reset();
+      status.textContent = 'Thanks, your brief is in. I will reply by email soon.';
+      status.classList.add('ok');
+    } catch {
+      status.textContent = 'It did not send. Try again, or email lhoueijayamion@gmail.com directly.';
+      status.classList.add('err');
+    }
+    send.disabled = false;
+  });
+})();
 </script>
 </body>
 </html>
