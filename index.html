@@ -2,26 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LOWWW · Lhouei Amion, motion designer &amp; art director</title>
-  <meta name="description" content="Lhouei Amion (LOWWW) is a motion designer and art director in the Philippines, making brand films, title sequences and trailers for gaming studios, tech brands and agencies." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Lhouei Amion · Motion design for brands</title>
+  <meta name="description" content="Lhouei Amion is a motion designer and art director in the Philippines, making brand films, product ads and launch trailers for brands and agencies." />
   <link rel="canonical" href="https://lowww.vercel.app/" />
-  <meta name="theme-color" content="#F2F1EE" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151515'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='800' fill='%23F2F1EE' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#07080B" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307080B'/%3E%3Cg fill='%23FFB21E'%3E%3Ccircle cx='9' cy='8' r='2'/%3E%3Ccircle cx='9' cy='14' r='2'/%3E%3Ccircle cx='9' cy='20' r='2'/%3E%3Ccircle cx='9' cy='26' r='2'/%3E%3Ccircle cx='15' cy='26' r='2'/%3E%3Ccircle cx='21' cy='26' r='2'/%3E%3C/g%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="LOWWW" />
-  <meta property="og:title" content="LOWWW · Lhouei Amion, motion designer &amp; art director" />
-  <meta property="og:description" content="Lhouei Amion (LOWWW) is a motion designer and art director in the Philippines, making brand films, title sequences and trailers for gaming studios, tech brands and agencies." />
+  <meta property="og:site_name" content="Lhouei Amion" />
+  <meta property="og:title" content="Lhouei Amion · Motion design for brands" />
+  <meta property="og:description" content="Lhouei Amion is a motion designer and art director in the Philippines, making brand films, product ads and launch trailers for brands and agencies." />
   <meta property="og:url" content="https://lowww.vercel.app/" />
   <meta property="og:image" content="https://lowww.vercel.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="LOWWW. Lhouei Amion makes things move." />
+  <meta property="og:image:alt" content="Lhouei Amion, motion design for brands, shown on an LED board." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://lowww.vercel.app/og-image.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/doto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/vendor/lenis.css" />
   <link rel="stylesheet" href="assets/style.css" />
   <script type="application/ld+json">
@@ -51,94 +50,107 @@
   </script>
 </head>
 <body>
-<a class="sr-only" href="#main">Skip to content</a>
+<a class="sr-only skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="logo" href="./">LOWWW</a>
+  <a class="logo" href="./">Lhouei Amion</a>
   <nav class="site-nav" aria-label="Main">
     <a href="./#work">Work</a>
-    <a href="./#about">About</a>
-    <a href="./#contact">Contact</a>
+    <a class="optional" href="./#about">About</a>
+    <a class="cta" href="./#contact">Contact</a>
   </nav>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <h1>
-      <span class="line"><span>Lhouei Amion</span></span>
-      <span class="line"><span>makes things move.</span></span>
-    </h1>
-    <div class="hero-meta">
-      <p>Motion design and art direction for gaming studios, tech brands and agencies. Based in the Philippines, working worldwide.</p>
-      <span class="status">Open to new projects</span>
+  <h1 class="sr-only">Lhouei Amion, motion designer and art director for brands</h1>
+
+  <section class="board" data-board aria-label="Now playing">
+    <div class="housing">
+      <div class="screen">
+        <video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" muted playsinline preload="auto" aria-label="Showreel"></video>
+        <div class="now">
+          <p class="now-title" data-now-title>Dark Reveal</p>
+          <p><span data-now-meta>Lamborghini, commercial film</span>. <a data-now-link href="work/lamborghini/">See the project</a></p>
+        </div>
+        <div class="channels" role="group" aria-label="Choose a project">
+        <button type="button" class="channel" aria-pressed="true" aria-label="Play Dark Reveal"
+          data-src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" data-title="Dark Reveal" data-meta="Lamborghini, commercial film" data-href="work/lamborghini/">1</button>
+        <button type="button" class="channel" aria-pressed="false" aria-label="Play Particle Brand Film"
+          data-src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_212105_3cb2c637-dbaa-400f-8f6c-c08bdff71f8c.mp4" data-title="Particle Brand Film" data-meta="Apple, brand visual" data-href="work/apple/">2</button>
+        <button type="button" class="channel" aria-pressed="false" aria-label="Play Kinetic Energy Ad"
+          data-src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_221335_d019a58d-2a31-45f1-b888-64242bfb83ef.mp4" data-title="Kinetic Energy Ad" data-meta="Red Bull, product ad" data-href="work/red-bull/">3</button>
+        <button type="button" class="channel" aria-pressed="false" aria-label="Play Dragon Emperor"
+          data-src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" data-title="Dragon Emperor" data-meta="Game skin launch, cinematic trailer" data-href="work/dragon-emperor/">4</button>
+        </div>
+      </div>
     </div>
   </section>
+  <div class="ribbon ">
+  <div class="ribbon-track"><div><span class="ribbon-item">Lhouei Amion<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Motion design for brands<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Dark Reveal<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Particle Brand Film<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Kinetic Energy Ad<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Dragon Emperor<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span></div><div aria-hidden="true"><span class="ribbon-item">Lhouei Amion<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Motion design for brands<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Dark Reveal<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Particle Brand Film<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Kinetic Energy Ad<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Dragon Emperor<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span></div></div>
+</div>
 
-  <section id="work" aria-label="Selected work">
-    <div class="gallery">
-    <a class="piece wide" href="work/lamborghini/">
-      <div class="frame">
-        <video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-      </div>
-      <div class="caption"><strong>Dark Reveal</strong><span>Lamborghini, commercial film</span></div>
-    </a>
-    <a class="piece" href="work/apple/">
-      <div class="frame">
-        <video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_212105_3cb2c637-dbaa-400f-8f6c-c08bdff71f8c.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-      </div>
-      <div class="caption"><strong>Particle Brand Film</strong><span>Apple, brand visual</span></div>
-    </a>
-    <a class="piece" href="work/red-bull/">
-      <div class="frame">
-        <video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_221335_d019a58d-2a31-45f1-b888-64242bfb83ef.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-      </div>
-      <div class="caption"><strong>Kinetic Energy Ad</strong><span>Red Bull, product ad</span></div>
-    </a>
-    <a class="piece wide" href="work/dragon-emperor/">
-      <div class="frame">
-        <video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-      </div>
-      <div class="caption"><strong>Dragon Emperor</strong><span>Game skin launch, cinematic trailer</span></div>
-    </a>
+  <section class="section" id="work" aria-labelledby="work-title">
+    <h2 class="section-title" id="work-title">The lineup</h2>
+    <p class="lede">Brand films, product ads and launch trailers, made to hold a screen of any size.</p>
+    <div class="lineup">
+      <a class="panel big" href="work/lamborghini/">
+        <div class="housing"><div class="screen"><video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></div>
+        <div class="panel-meta"><h3>Dark Reveal</h3><span>Lamborghini, commercial film</span></div>
+      </a>
+      <a class="panel small" href="work/apple/">
+        <div class="housing"><div class="screen"><video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_212105_3cb2c637-dbaa-400f-8f6c-c08bdff71f8c.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></div>
+        <div class="panel-meta"><h3>Particle Brand Film</h3><span>Apple, brand visual</span></div>
+      </a>
+      <a class="panel small" href="work/red-bull/">
+        <div class="housing"><div class="screen"><video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_221335_d019a58d-2a31-45f1-b888-64242bfb83ef.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></div>
+        <div class="panel-meta"><h3>Kinetic Energy Ad</h3><span>Red Bull, product ad</span></div>
+      </a>
+      <a class="panel big" href="work/dragon-emperor/">
+        <div class="housing"><div class="screen"><video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></div>
+        <div class="panel-meta"><h3>Dragon Emperor</h3><span>Game skin launch, cinematic trailer</span></div>
+      </a>
     </div>
-    <p class="in-production"><strong>In production</strong> “The Eye”, a title sequence concept for HBO</p>
+    <p class="offline"><span class="dot" aria-hidden="true"></span><strong>In production</strong> “The Eye”, a title sequence concept for HBO</p>
   </section>
 
-  <section class="section" id="services">
+  <section class="section" id="services" aria-labelledby="services-title">
     <div class="split">
-      <h2>What I do</h2>
+      <h2 class="section-title" id="services-title">What I make</h2>
       <ul class="services">
-        <li><b>Creative direction</b><span>Concept, storyboard and the look of the whole piece</span></li>
-        <li><b>Motion graphics</b><span>Title sequences and brand animation</span></li>
-        <li><b>Cinematic assets</b><span>Key art and VFX plates for campaigns</span></li>
-        <li><b>Compositing</b><span>Multi-layer composites and color grading</span></li>
-        <li><b>Post-production</b><span>Sound sync and delivery for every platform</span></li>
-        <li><b>Campaign art direction</b><span>Gaming, luxury and tech launches</span></li>
+        <li><b>Brand films</b><span>Concept, art direction and the full edit</span></li>
+        <li><b>Product ads</b><span>Hero shots and launch spots for social, web and screens</span></li>
+        <li><b>Title sequences</b><span>Typography and motion for openers and trailers</span></li>
+        <li><b>Key art and VFX plates</b><span>Stills and plates for campaigns</span></li>
+        <li><b>Compositing and grade</b><span>Multi-layer composites and color</span></li>
+        <li><b>Delivery</b><span>Sound sync and every aspect ratio a campaign needs</span></li>
       </ul>
     </div>
   </section>
 
-  <section class="section" id="about">
+  <section class="section" id="about" aria-labelledby="about-title">
     <div class="split">
       <div>
-        <h2>About</h2>
+        <h2 class="section-title" id="about-title">About</h2>
         <div class="about-text">
-          <p>I’m Lhouei Amion, a motion designer and art director who starts every project with a story, so each frame has a reason to exist.</p>
-          <p>I work with gaming studios, tech brands and creative agencies that care about the impression they leave. My recent work explores AI-assisted production for concept films and launch trailers.</p>
+          <p>I’m Lhouei Amion. I make motion for brands that want to be seen big: on the feed, on the site, on the screen above the street.</p>
+          <p>Every project starts with a story, so each frame has a reason to exist. My recent work explores AI-assisted production for concept films and launch trailers.</p>
         </div>
       </div>
       <dl class="facts">
         <dt>Based in</dt><dd>San Jose del Monte, Bulacan, Philippines</dd>
-        <dt>Focus</dt><dd>Motion design, gaming, luxury</dd>
+        <dt>Works with</dt><dd>Brands and agencies, anywhere</dd>
         <dt>Education</dt><dd>BS Information Technology, Bulacan State University</dd>
         <dt>Availability</dt><dd>Open to new projects</dd>
       </dl>
     </div>
   </section>
 
-  <section class="section" id="contact">
-    <div class="split">
+  <section class="closing" id="contact" aria-labelledby="contact-title">
+    <div class="ribbon cyan">
+  <div class="ribbon-track"><div><span class="ribbon-item">Let’s put your brand on the big screen<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span></div><div aria-hidden="true"><span class="ribbon-item">Let’s put your brand on the big screen<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span></div></div>
+</div>
+    <div class="section split" style="padding-top: clamp(40px, 6vw, 72px)">
       <div>
-        <h2>Let’s make something</h2>
+        <h2 class="section-title" id="contact-title">Contact</h2>
         <a class="contact-email" href="mailto:lhoueijayamion@gmail.com">lhoueijayamion@gmail.com</a>
         <div class="socials">
           <a href="https://www.instagram.com/xzxzbczbz/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -151,7 +163,7 @@
           <label>Name<input type="text" name="name" autocomplete="name" maxlength="100" required /></label>
           <label>Email<input type="email" name="email" autocomplete="email" maxlength="200" required /></label>
         </div>
-        <label>Project type<input type="text" name="project" maxlength="100" placeholder="Trailer, brand film, title sequence…" /></label>
+        <label>What are you making?<input type="text" name="project" maxlength="100" placeholder="Launch ad, brand film, trailer…" /></label>
         <label>Message<textarea name="message" maxlength="5000" required></textarea></label>
         <input class="honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <button class="btn" type="submit">Send message</button>

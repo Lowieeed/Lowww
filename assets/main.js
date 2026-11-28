@@ -1,51 +1,77 @@
-/* LOWWW — shared site script
-   Libraries (self-hosted, open source): GSAP for the intro, Lenis for smooth scroll. */
+/* LHOUEI AMION — LED Board
+   Open-source libraries, self-hosted: GSAP (power-on moment) and Lenis (smooth scroll). */
 (function () {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* Smooth scroll (Lenis) — skipped for people who turn motion off */
+  /* Smooth scroll */
+  let lenis = null;
   if (window.Lenis && !reduceMotion) {
-    const lenis = new Lenis({ lerp: 0.12 });
+    lenis = new Lenis({ lerp: 0.12 });
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
-    // Make in-page links (#work, #contact) use the smooth scroll too
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener('click', e => {
         const target = document.querySelector(a.getAttribute('href'));
         if (!target) return;
         e.preventDefault();
-        lenis.scrollTo(target, { offset: -72 });
+        lenis.scrollTo(target, { offset: -64 });
       });
     });
   }
 
-  /* The one orchestrated moment: headline lines rise in on load (GSAP) */
-  const lines = document.querySelectorAll('.hero h1 .line > span, .project-head h1 .line > span');
-  if (window.gsap && lines.length && !reduceMotion) {
-    gsap.from(lines, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.09, delay: 0.1 });
-    gsap.from('.hero-meta, .gallery, .project-head .lede, .project-video', {
-      opacity: 0, y: 16, duration: 0.9, ease: 'power3.out', delay: 0.55, stagger: 0.08
-    });
+  /* The board: channels switch what's playing; each clip hands off to the next when it ends */
+  const board = document.querySelector('[data-board]');
+  if (board) {
+    const video = board.querySelector('video');
+    const title = board.querySelector('[data-now-title]');
+    const meta = board.querySelector('[data-now-meta]');
+    const link = board.querySelector('[data-now-link]');
+    const buttons = [...board.querySelectorAll('.channel')];
+    let current = 0;
+
+    const tune = (i, autoplay = true) => {
+      current = (i + buttons.length) % buttons.length;
+      const b = buttons[current];
+      buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      if (video.getAttribute('src') !== b.dataset.src) video.src = b.dataset.src;
+      title.textContent = b.dataset.title;
+      meta.textContent = b.dataset.meta;
+      link.href = b.dataset.href;
+      if (autoplay && !reduceMotion) video.play().catch(() => {});
+      if (window.gsap && !reduceMotion) {
+        gsap.fromTo(board.querySelector('.screen'), { filter: 'brightness(2.2) saturate(0)' },
+          { filter: 'brightness(1) saturate(1)', duration: 0.5, ease: 'expo.out' });
+      }
+    };
+    buttons.forEach((b, i) => b.addEventListener('click', () => tune(i)));
+    video.addEventListener('ended', () => tune(current + 1));
+    tune(0, true);
+
+    /* The one orchestrated moment: the board powers on, then the ribbon starts */
+    if (window.gsap && !reduceMotion) {
+      const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+      tl.from(board.querySelector('.screen'), { clipPath: 'inset(49.5% 0 49.5% 0)', duration: 0.9 })
+        .from(board.querySelector('.screen video'), { opacity: 0, duration: 0.6 }, '-=0.35')
+        .from('.now > *, .channels', { y: 18, opacity: 0, duration: 0.7, stagger: 0.06 }, '-=0.3')
+        .from('.board + .ribbon', { opacity: 0, duration: 0.5 }, '-=0.5');
+    }
   }
 
-  /* Gallery videos: play on hover (mouse) or while on screen (touch) */
-  const pieces = document.querySelectorAll('.piece');
+  /* Lineup panels: play on hover (mouse) or while on screen (touch) */
+  const panels = document.querySelectorAll('.panel');
   if (finePointer) {
-    pieces.forEach(p => {
-      const v = p.querySelector('video');
-      if (!v) return;
+    panels.forEach(p => {
+      const v = p.querySelector('video'); if (!v) return;
       const play = () => v.play().catch(() => {});
-      const stop = () => { v.pause(); };
-      p.addEventListener('mouseenter', play);
-      p.addEventListener('focus', play);
-      p.addEventListener('mouseleave', stop);
-      p.addEventListener('blur', stop);
+      const stop = () => v.pause();
+      p.addEventListener('mouseenter', play); p.addEventListener('focus', play);
+      p.addEventListener('mouseleave', stop); p.addEventListener('blur', stop);
     });
   } else if (!reduceMotion && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause());
     }, { threshold: 0.6 });
-    pieces.forEach(p => { const v = p.querySelector('video'); if (v) io.observe(v); });
+    panels.forEach(p => { const v = p.querySelector('video'); if (v) io.observe(v); });
   }
 
   /* Contact form → Formspree */
@@ -71,7 +97,6 @@
     });
   }
 
-  /* Footer year */
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
