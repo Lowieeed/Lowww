@@ -560,7 +560,7 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = Math.max(1, Math.round(r.width * dpr)); H = Math.max(1, Math.round(r.height * dpr));
     cv.width = W; cv.height = H; off.width = W; off.height = H;
-    octx.fillStyle = '#121110'; octx.fillRect(0, 0, W, H);
+    octx.fillStyle = '#1a1917'; octx.fillRect(0, 0, W, H);
     octx.fillStyle = '#ece6dc';
     const size = H * 0.3;
     octx.font = '800 ' + size + 'px "Schibsted Grotesk", system-ui, sans-serif';
@@ -572,7 +572,7 @@
   }
   function draw(now) {
     const t = (now - t0) / 1000;
-    ctx.fillStyle = '#121110'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#1a1917'; ctx.fillRect(0, 0, W, H);
     const slice = Math.max(2, Math.round(3 * dpr));
     const sweep = (t * 0.22) % 1.4 - 0.2; // a band travelling down the frame
     for (let y = 0; y < H; y += slice) {
