@@ -1,14 +1,14 @@
 # Surface brief: home (/) and project pages (/work/*)
 
 Mode: Experience (portfolio). Audience: brand managers, agency creative directors and producers.
-Job: in seconds, see the work move and feel it belongs on a big screen; then reach out.
+Job: in seconds, meet Lhouei and believe the motion is premium; then email.
 Constraints: static site on Vercel, no build step; videos hosted on CloudFront; must work on phones.
-Unresolved: final project copy, real Dragon Emperor video, client vs concept status per project.
+Unresolved: final project copy, real Dragon Emperor video, a better-lit portrait (user may reshoot), Remotion intro ident for the board.
 
 ## Direction contract
-THESIS: The portfolio is a stadium LED board; brand work is made to be shown huge, in public. Refuses the category default of a centred headline over a grid of equal cards.
-OWN-WORLD: Night-black board housing (#07080B, #161A22), LED amber #FFB21E and LED cyan #3BE3FF as the only light sources, warm off-white #F1EEE6 for set text. Doto dot-matrix for anything the board "displays"; Archivo condensed-to-expanded for the housing's printed signage. Dot-pitch mask over every video, 1px housing seams, no rounded cards.
-STORY: The visitor walks into the arena, the board is already playing; they flip channels to see each piece, scroll the lineup of smaller boards, then the closing ribbon asks them to talk.
-FIRST VIEWPORT: Full-width board playing the reel with a dot mask, the current piece named in condensed signage at its lower left, channel buttons 1-4 at lower right, and a full-bleed Doto ribbon scrolling the name and the client list directly below. Primary action "Contact" in the header.
-FORM: Stadium LED board (choice C of three presented: clock card, contact sheet, LED board). seed: none (unavailable)
+THESIS: Lhouei on the jumbotron. The stadium LED board now shows the person first, then the work. Refuses the category default of a reel-only hero with a name in the corner.
+OWN-WORLD: Warm night-black housing taken from the scarf (#0B0908, #24211F), cream set text from the ceiling (#EDE3D3), tan secondary (#C9B79E). Two LED colors from the photo's light: amber #FFB21E (the lamps), red #E0412F (the wall), used only for things that glow. Doto dot-matrix for what the board displays; Archivo for printed signage. Portrait rendered as real amber LED dots. No rounded corners.
+STORY: The board powers on and shows Lhouei in LED with "Motion that feels expensive." The visitor emails, or scrolls to the reel, flips channels, browses the concept lineup and the services, reads About, and the red closing ribbon asks them to email.
+FIRST VIEWPORT: Full-width board housing. Inside: an ON AIR red tally at the top left, the Doto headline in amber at large scale on the left, name and role under it in signage, the amber "Email me" button plus a "Watch the reel" link; the LED portrait fills the right side (top half on phones). The amber ribbon sits directly below the board.
+FORM: Stadium LED board, centered on the person (user-directed change of the incumbent board). seed: none (pinned) "tuloy LED, gamitin muna yung photo"
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

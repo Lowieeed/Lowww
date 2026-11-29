@@ -45,16 +45,23 @@
     };
     buttons.forEach((b, i) => b.addEventListener('click', () => tune(i)));
     video.addEventListener('ended', () => tune(current + 1));
-    tune(0, true);
-
-    /* The one orchestrated moment: the board powers on, then the ribbon starts */
-    if (window.gsap && !reduceMotion) {
-      const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-      tl.from(board.querySelector('.screen'), { clipPath: 'inset(49.5% 0 49.5% 0)', duration: 0.9 })
-        .from(board.querySelector('.screen video'), { opacity: 0, duration: 0.6 }, '-=0.35')
-        .from('.now > *, .channels', { y: 18, opacity: 0, duration: 0.7, stagger: 0.06 }, '-=0.3')
-        .from('.board + .ribbon', { opacity: 0, duration: 0.5 }, '-=0.5');
+    tune(0, false);
+    /* The reel plays only while it is on screen */
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => e.isIntersecting ? video.play().catch(() => {}) : video.pause(), { threshold: 0.35 }).observe(video);
     }
+  }
+
+  /* The one orchestrated moment: the board powers on and Lhouei scans in, line by line */
+  const hero = document.querySelector('.hero');
+  if (hero && window.gsap && !reduceMotion) {
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    tl.from(hero.querySelector('.screen'), { clipPath: 'inset(49.5% 0 49.5% 0)', duration: 0.9 })
+      .addLabel('scan', '-=0.25')
+      .from(hero.querySelector('.portrait'), { clipPath: 'inset(0 0 100% 0)', duration: 1.2, ease: 'steps(24)' }, 'scan')
+      .from(hero.querySelector('.portrait'), { filter: 'brightness(2.4) saturate(0)', duration: 1.6 }, 'scan')
+      .from('.hero-copy > *', { y: 18, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.55)
+      .from('.hero + .ribbon', { opacity: 0, duration: 0.5 }, '-=0.5');
   }
 
   /* Lineup panels: play on hover (mouse) or while on screen (touch) */
