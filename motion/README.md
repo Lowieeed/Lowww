@@ -11,11 +11,12 @@ Opens Remotion Studio in your browser.
 
 ## Render
 ```bash
-npx remotion render Ident out/lhouei-amion-ident.mp4
+npx remotion render BoardIntro out/board-intro.mp4
 ```
 
 | Composition | What it is |
 |---|---|
-| `Ident` | 5s brand sting: gallery frame opens, name rises in |
+| `BoardIntro` | 5s: the LED board powers on, the headline lights up letter by letter, Lhouei scans in. The last frame matches the website hero. |
+| `Ident` | 5s brand sting from the old gallery look (older palette, kept for reference) |
 
-Fonts (Syne, Inter) are in `public/fonts` under the SIL Open Font License.
+Fonts (Doto, Archivo, Syne, Inter) are in `public/fonts` under the SIL Open Font License. `public/lhouei-led.webp` is a copy of the site's portrait (`../assets/img/`).
