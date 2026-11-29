@@ -2,704 +2,206 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LOWWW — Motion Designer & Art Director</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --orange: #D85A30;
-      --bg: #080808;
-      --bg2: #0e0e0e;
-      --border: rgba(255,255,255,0.07);
-      --text: #F0EDE8;
-      --muted: rgba(240,237,232,0.4);
-      --muted2: rgba(240,237,232,0.15);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      cursor: none;
-    }
-    a { color: inherit; text-decoration: none; }
-
-    /* ── CURSOR ─────────────────────────── */
-    #cur { position: fixed; width: 8px; height: 8px; background: #fff; border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); mix-blend-mode: difference; transition: transform .15s; will-change: transform; }
-    * { cursor: none !important; }
-
-    /* ── NAV ────────────────────────────── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 2rem 3rem;
-      transition: padding .4s ease;
-    }
-    nav.scrolled { padding: 1.2rem 3rem; }
-    .logo {
-      font-family: 'Syne', sans-serif;
-      font-size: .95rem; font-weight: 800;
-      letter-spacing: 5px; text-transform: uppercase;
-    }
-    .logo span { color: var(--orange); }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-    .nav-links a {
-      font-size: 10px; letter-spacing: 2.5px;
-      text-transform: uppercase; color: var(--muted);
-      transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta {
-      font-size: 10px !important; letter-spacing: 2px !important;
-      color: var(--text) !important; border-bottom: 0.5px solid var(--muted2) !important;
-      padding-bottom: 1px !important;
-      transition: border-color .2s !important;
-    }
-    .nav-cta:hover { border-color: var(--orange) !important; color: var(--orange) !important; }
-
-    /* ── HERO — FULLSCREEN VIDEO ─────────── */
-    .hero {
-      position: relative; height: 100vh;
-      display: flex; align-items: flex-end;
-      overflow: hidden;
-    }
-    .hero-video {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover; opacity: .55;
-    }
-    .hero-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(8,8,8,.5) 0%,
-        rgba(8,8,8,.2) 40%,
-        rgba(8,8,8,.85) 80%,
-        rgba(8,8,8,1) 100%
-      );
-    }
-    .hero-content {
-      position: relative; z-index: 1;
-      padding: 0 3rem 7vh;
-      width: 100%;
-      display: flex; justify-content: space-between; align-items: flex-end;
-      gap: 3rem;
-    }
-    .hero-left {}
-    .hero-tag {
-      font-size: 10px; letter-spacing: 3px;
-      text-transform: uppercase; color: var(--orange);
-      margin-bottom: 1.5rem;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .hero-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); animation: ping 2s ease infinite; }
-    @keyframes ping { 0%,100%{box-shadow:0 0 0 0 rgba(216,90,48,.4)} 50%{box-shadow:0 0 0 6px rgba(216,90,48,0)} }
-    .hero-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(3.8rem, 8vw, 7.5rem);
-      font-weight: 800; line-height: .92;
-      letter-spacing: -.03em;
-    }
-    .hero-title em { font-style: normal; color: var(--orange); }
-    .hero-right {
-      text-align: right;
-      display: flex; flex-direction: column;
-      gap: 1rem; align-items: flex-end;
-    }
-    .hero-sub {
-      font-size: .95rem; color: rgba(240,237,232,0.7);
-      max-width: 300px; line-height: 1.8; text-align: right;
-    }
-    .hero-cta {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
-      color: var(--text); border-bottom: 0.5px solid rgba(255,255,255,.2);
-      padding-bottom: 2px;
-      transition: border-color .2s, color .2s;
-    }
-    .hero-cta:hover { color: var(--orange); border-color: var(--orange); }
-
-    /* scroll hint */
-    .scroll-hint {
-      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
-      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px;
-      font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted);
-      animation: bob 2.5s ease-in-out infinite;
-    }
-    .scroll-hint::after {
-      content: ''; display: block;
-      width: 0.5px; height: 40px; background: var(--muted);
-    }
-    @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
-
-    /* ── REVEAL ─────────────────────────── */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
-    .reveal.visible { opacity: 1; transform: none; }
-    .d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .3s; }
-
-    /* ── SECTION BASE ───────────────────── */
-    section { padding: 5rem 3rem; }
-    .eyebrow {
-      font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
-      color: var(--orange); margin-bottom: .8rem;
-      display: flex; align-items: center; gap: 10px;
-    }
-    .eyebrow::before { content: ''; display: block; width: 20px; height: 0.5px; background: var(--orange); }
-    .sec-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      font-weight: 800; letter-spacing: -.02em;
-      margin-bottom: .5rem;
-    }
-    .sec-sub { font-size: 13px; color: rgba(240,237,232,0.5); max-width: 480px; line-height: 1.8; }
-
-    /* ── WORK ───────────────────────────── */
-    #work { background: var(--bg); padding-top: 5rem; }
-    .work-wrap { max-width: 880px; margin: 2.5rem auto 0; }
-    .work-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px; background: var(--border);
-      border: 0.5px solid var(--border);
-    }
-    .work-card {
-      background: var(--bg2); overflow: hidden;
-      transition: background .2s;
-    }
-    .work-card:hover { background: #111; }
-    .v-wrap { position: relative; overflow: hidden; }
-    .v-wrap video, .v-wrap .ph {
-      width: 100%; display: block;
-      aspect-ratio: 16/9; object-fit: cover;
-      max-height: 175px; background: #000;
-      transition: transform .5s cubic-bezier(.16,1,.3,1);
-    }
-    .work-card:hover .v-wrap video { transform: scale(1.04); }
-    video::-webkit-media-controls { display: none !important; }
-    video { pointer-events: none; }
-    .v-wrap { pointer-events: all; }
-
-    /* play overlay on hover */
-    .v-play {
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; transition: opacity .2s;
-      background: rgba(0,0,0,.3);
-    }
-    .v-wrap:hover .v-play { opacity: 1; }
-    .v-play-btn {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.5);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 11px; color: #fff;
-      transition: background .2s, border-color .2s;
-    }
-    .v-play-btn:hover { background: var(--orange); border-color: var(--orange); cursor: pointer; }
-
-    .card-info { padding: 1rem 1.1rem; }
-    .card-cat {
-      font-size: 9px; letter-spacing: 2px;
-      text-transform: uppercase; color: var(--orange); margin-bottom: 4px;
-    }
-    .card-name {
-      font-family: 'Syne', sans-serif;
-      font-size: .88rem; font-weight: 700;
-      color: var(--text); line-height: 1.3;
-    }
-    .card-type { font-size: 10px; color: rgba(240,237,232,0.45); margin-top: 3px; }
-
-    /* dragon card */
-    .dragon-card {
-      background: var(--bg2); overflow: hidden;
-      transition: background .2s; display: block;
-    }
-    .dragon-card:hover { background: #111; }
-    .dragon-card:hover .v-wrap video { transform: scale(1.04); }
-    .dragon-card .card-cat { color: #D4AF37; }
-    .dragon-card .card-name { color: var(--text); }
-
-    /* hbo */
-    .ph {
-      aspect-ratio: 16/9; max-height: 175px; background: #0a0a0a;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 5px;
-    }
-    .ph-text {
-      font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
-      color: rgba(255,255,255,.06); letter-spacing: 8px;
-    }
-    .ph-sub { font-size: 7px; color: var(--muted2); letter-spacing: 2.5px; text-transform: uppercase; }
-
-    /* ── SERVICES ───────────────────────── */
-    #services { background: var(--bg2); }
-    .services-list {
-      margin-top: 2.5rem;
-      border-top: 0.5px solid var(--border);
-    }
-    .service-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1.4rem 0;
-      border-bottom: 0.5px solid var(--border);
-      transition: padding .2s;
-    }
-    .service-row:hover { padding-left: .5rem; }
-    .service-row:hover .sr-num { color: var(--orange); }
-    .sr-left { display: flex; align-items: center; gap: 1.5rem; }
-    .sr-num { font-size: 11px; color: var(--muted2); letter-spacing: 1px; width: 28px; transition: color .2s; }
-    .sr-name {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1rem, 1.8vw, 1.25rem);
-      font-weight: 700; letter-spacing: -.01em;
-    }
-    .sr-tags { display: flex; gap: 6px; }
-    .sr-tag {
-      font-size: 10px; color: var(--muted2);
-      border: 0.5px solid var(--border);
-      padding: 3px 9px; letter-spacing: .5px;
-    }
-
-    /* ── ABOUT ──────────────────────────── */
-    #about { background: var(--bg); }
-    .about-layout {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 5rem; align-items: center; margin-top: 3rem;
-    }
-    .about-left {}
-    .about-name {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2.5rem, 5vw, 4.5rem);
-      font-weight: 800; letter-spacing: -.03em;
-      line-height: .95; margin-bottom: 1.8rem;
-    }
-    .about-name span { color: var(--orange); }
-    .about-desc { font-size: .92rem; color: rgba(240,237,232,0.55); line-height: 2; }
-    .about-desc p + p { margin-top: 1rem; }
-    .about-desc strong { color: var(--text); font-weight: 400; }
-    .about-right {}
-    .about-facts {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 1px; background: var(--border);
-      border: 0.5px solid var(--border); margin-bottom: 2rem;
-    }
-    .fact {
-      background: var(--bg2); padding: 1.2rem 1.1rem;
-    }
-    .fact-label { font-size: 8px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
-    .fact-val { font-size: .9rem; color: var(--text); font-weight: 400; }
-    .about-avail {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
-      color: var(--muted);
-    }
-    .avail-dot { width: 6px; height: 6px; border-radius: 50%; background: #3ecf6a; animation: ping 2s ease infinite; }
-
-    /* ── CONTACT ────────────────────────── */
-    #contact { background: var(--bg2); }
-    .contact-layout {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 5rem; margin-top: 3rem; align-items: start;
-    }
-    .contact-headline {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1.8rem, 3.5vw, 3rem);
-      font-weight: 800; letter-spacing: -.02em;
-      line-height: 1.05; margin-bottom: 1.2rem;
-    }
-    .contact-headline em { font-style: normal; color: var(--orange); }
-    .contact-desc { font-size: .88rem; color: rgba(240,237,232,0.5); line-height: 1.9; margin-bottom: 1.8rem; }
-    .contact-links { display: flex; flex-direction: column; gap: .6rem; }
-    .contact-link {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 12px; color: rgba(240,237,232,0.45); letter-spacing: .3px;
-      transition: color .2s;
-    }
-    .contact-link:hover { color: var(--orange); }
-    .contact-link svg { width: 12px; height: 12px; flex-shrink: 0; }
-    .form { display: flex; flex-direction: column; gap: 6px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .form input, .form textarea {
-      width: 100%; padding: 11px 13px;
-      background: var(--bg); border: 0.5px solid var(--border);
-      color: var(--text); font-family: 'Inter', sans-serif; font-size: 12px;
-      outline: none; transition: border-color .2s;
-    }
-    .form input:focus, .form textarea:focus { border-color: var(--orange); }
-    .form input::placeholder, .form textarea::placeholder { color: var(--muted2); }
-    .form textarea { height: 110px; resize: vertical; }
-    .form-btn {
-      align-self: flex-start; margin-top: 4px;
-      padding: 11px 28px; background: var(--orange); color: #fff;
-      font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
-      border: none; cursor: pointer; transition: background .2s;
-    }
-    .form-btn:hover { background: #993C1D; }
-
-    /* ── POPUP ──────────────────────────── */
-    #popup { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.85); align-items: center; justify-content: center; }
-    .popup-box { background: var(--bg2); border: 0.5px solid rgba(255,255,255,.08); padding: 2.5rem 2rem; max-width: 320px; width: 90%; text-align: center; }
-    .popup-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--orange); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
-    .popup-title { font-family: 'Syne', sans-serif; font-size: .95rem; font-weight: 800; margin-bottom: .4rem; }
-    .popup-sub { font-size: 12px; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
-    .popup-close { padding: 9px 24px; background: var(--orange); color: #fff; font-size: 11px; border: none; cursor: pointer; }
-
-    /* ── FOOTER ─────────────────────────── */
-    footer {
-      padding: 1.8rem 3rem;
-      border-top: 0.5px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
-    }
-    .footer-logo { font-family: 'Syne', sans-serif; font-size: .95rem; font-weight: 800; letter-spacing: 4px; }
-    .footer-logo span { color: var(--orange); }
-    .footer-copy { font-size: 10px; color: var(--muted); letter-spacing: .5px; }
-    .footer-links { display: flex; gap: 1.5rem; }
-    .footer-links a { font-size: 9px; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; transition: color .2s; }
-    .footer-links a:hover { color: var(--orange); }
-
-    /* ── RESPONSIVE ─────────────────────── */
-    @media (max-width: 900px) {
-      nav { padding: 1.4rem 1.5rem; }
-      nav.scrolled { padding: 1rem 1.5rem; }
-      section { padding: 5rem 1.5rem; }
-      .hero-content { padding: 0 1.5rem 5vh; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
-      .hero-right { text-align: left; align-items: flex-start; }
-      .hero-sub { text-align: left; }
-      .work-grid { grid-template-columns: 1fr 1fr; }
-      .about-layout, .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-      .form-row { grid-template-columns: 1fr; }
-      footer { flex-direction: column; text-align: center; padding: 1.5rem; }
-      .nav-links li:nth-child(n+3) { display: none; }
-    }
-    @media (max-width: 560px) {
-      .hero-title { font-size: clamp(2.4rem, 11vw, 3rem); }
-      .work-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Lhouei Amion · Motion design for brands</title>
+  <meta name="description" content="Lhouei Amion is a motion designer and art director in the Philippines, making brand films, product ads and launch trailers for brands and agencies." />
+  <link rel="canonical" href="https://lowww.vercel.app/" />
+  <meta name="theme-color" content="#07080B" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307080B'/%3E%3Cg fill='%23FFB21E'%3E%3Ccircle cx='9' cy='8' r='2'/%3E%3Ccircle cx='9' cy='14' r='2'/%3E%3Ccircle cx='9' cy='20' r='2'/%3E%3Ccircle cx='9' cy='26' r='2'/%3E%3Ccircle cx='15' cy='26' r='2'/%3E%3Ccircle cx='21' cy='26' r='2'/%3E%3C/g%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lhouei Amion" />
+  <meta property="og:title" content="Lhouei Amion · Motion design for brands" />
+  <meta property="og:description" content="Lhouei Amion is a motion designer and art director in the Philippines, making brand films, product ads and launch trailers for brands and agencies." />
+  <meta property="og:url" content="https://lowww.vercel.app/" />
+  <meta property="og:image" content="https://lowww.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Lhouei Amion, motion design for brands, shown on an LED board." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://lowww.vercel.app/og-image.png" />
+  <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/doto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/vendor/lenis.css" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Lhouei Amion",
+  "alternateName": [
+    "LOWWW",
+    "Lhouei Jay P. Amion"
+  ],
+  "url": "https://lowww.vercel.app/",
+  "jobTitle": "Motion Designer & Art Director",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "San Jose del Monte",
+    "addressRegion": "Bulacan",
+    "addressCountry": "PH"
+  },
+  "alumniOf": "Bulacan State University",
+  "sameAs": [
+    "https://www.instagram.com/xzxzbczbz/",
+    "https://www.facebook.com/mamalhouei",
+    "https://github.com/Lowieeed"
+  ]
+}
+  </script>
 </head>
 <body>
+<a class="sr-only skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="logo" href="./">Lhouei Amion</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="./#work">Work</a>
+    <a class="optional" href="./#about">About</a>
+    <a class="cta" href="./#contact">Contact</a>
+  </nav>
+</header>
 
-<!-- CURSOR -->
-<div id="cur"></div>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="#" class="logo">LOW<span>WW</span></a>
-  <ul class="nav-links">
-    <li><a href="#work">Work</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<div class="hero">
-  <video class="hero-video" autoplay muted loop playsinline
-    src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4">
-  </video>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="hero-left">
-      <div class="hero-tag"><span class="hero-dot"></span> Open to Briefs</div>
-      <h1 class="hero-title">Motion.<br>Crafted<br><em>Frame</em><br>by Frame.</h1>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="housing">
+      <div class="screen hero-screen">
+        <img class="portrait" src="assets/img/lhouei-led.webp" width="1200" height="1200" fetchpriority="high"
+          alt="Lhouei Amion in headphones and a bandana, shown in amber LED dots." />
+        <div class="hero-copy">
+          <h1 class="hero-title" id="hero-title">Motion that feels expensive.</h1>
+          <p class="hero-who"><strong>Lhouei Amion</strong> Motion designer and art director, Philippines</p>
+          <div class="hero-actions">
+            <a class="btn" href="mailto:lhoueijayamion@gmail.com">Email me</a>
+            <a class="text-link" href="#reel">Watch the reel</a>
+          </div>
+          <p class="on-air"><span class="tally" aria-hidden="true"></span>Open for projects</p>
+        </div>
+      </div>
     </div>
-    <div class="hero-right">
-      <p class="hero-sub">Cinematic art direction and motion design for gaming studios, tech brands, and agencies that demand premium.</p>
-      <a href="#work" class="hero-cta">View Work →</a>
-    </div>
-  </div>
-  <div class="scroll-hint">Scroll</div>
+  </section>
+  <div class="ribbon">
+  <div class="ribbon-track"><div><span class="ribbon-item">Lhouei Amion<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Motion designer<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Art director<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">San Jose del Monte, PH<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Open for projects<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span></div><div aria-hidden="true"><span class="ribbon-item">Lhouei Amion<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Motion designer<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Art director<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">San Jose del Monte, PH<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span><span class="ribbon-item">Open for projects<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span></div></div>
 </div>
 
-<!-- WORK -->
-<section id="work">
-  <p class="eyebrow reveal">Selected Work</p>
-  <h2 class="sec-title reveal d1">Featured Projects</h2>
-  <p class="sec-sub reveal d2">Cinematic motion and commercial work — every project built for impact.</p>
-
-  <div class="work-wrap">
-    <div class="work-grid">
-
-      <!-- Lamborghini -->
-      <div class="work-card reveal">
-        <div class="v-wrap">
-          <video id="v1" src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" loop muted playsinline></video>
-          <div class="v-play"><div class="v-play-btn" onclick="toggleV('v1',this)">▶</div></div>
+  <section class="section reel" id="reel" aria-labelledby="reel-title">
+    <h2 class="section-title" id="reel-title">The reel</h2>
+    <p class="lede">Concept films I made to show what I can do for a brand. Self-initiated, not commissioned.</p>
+  <div class="board" data-board>
+    <div class="housing">
+      <div class="screen">
+        <video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" muted playsinline preload="auto" aria-label="Showreel"></video>
+        <div class="now">
+          <p class="now-title" data-now-title>Dark Reveal</p>
+          <p><span data-now-meta>Concept for Lamborghini, commercial film</span>. <a data-now-link href="work/lamborghini/">See the project</a></p>
         </div>
-        <div class="card-info">
-          <div class="card-cat">Luxury Automotive</div>
-          <div class="card-name">Lamborghini — Dark Reveal</div>
-          <div class="card-type">Commercial Film · AI Generated</div>
-        </div>
-      </div>
-
-      <!-- Apple -->
-      <div class="work-card reveal d1">
-        <div class="v-wrap">
-          <video id="v2" src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_212105_3cb2c637-dbaa-400f-8f6c-c08bdff71f8c.mp4" loop muted playsinline></video>
-          <div class="v-play"><div class="v-play-btn" onclick="toggleV('v2',this)">▶</div></div>
-        </div>
-        <div class="card-info">
-          <div class="card-cat">Technology</div>
-          <div class="card-name">Apple — Particle Brand Film</div>
-          <div class="card-type">Brand Visual · AI Generated</div>
+        <div class="channels" role="group" aria-label="Choose a project">
+        <button type="button" class="channel" aria-pressed="true" aria-label="Play Dark Reveal"
+          data-src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" data-title="Dark Reveal" data-meta="Concept for Lamborghini, commercial film" data-href="work/lamborghini/">1</button>
+        <button type="button" class="channel" aria-pressed="false" aria-label="Play Particle Brand Film"
+          data-src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_212105_3cb2c637-dbaa-400f-8f6c-c08bdff71f8c.mp4" data-title="Particle Brand Film" data-meta="Concept for Apple, brand visual" data-href="work/apple/">2</button>
+        <button type="button" class="channel" aria-pressed="false" aria-label="Play Kinetic Energy Ad"
+          data-src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_221335_d019a58d-2a31-45f1-b888-64242bfb83ef.mp4" data-title="Kinetic Energy Ad" data-meta="Concept for Red Bull, product ad" data-href="work/red-bull/">3</button>
+        <button type="button" class="channel" aria-pressed="false" aria-label="Play Dragon Emperor"
+          data-src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" data-title="Dragon Emperor" data-meta="Concept, game skin launch trailer" data-href="work/dragon-emperor/">4</button>
         </div>
       </div>
+    </div>
+  </div>
+  </section>
 
-      <!-- Red Bull -->
-      <div class="work-card reveal d2">
-        <div class="v-wrap">
-          <video id="v3" src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_221335_d019a58d-2a31-45f1-b888-64242bfb83ef.mp4" loop muted playsinline></video>
-          <div class="v-play"><div class="v-play-btn" onclick="toggleV('v3',this)">▶</div></div>
-        </div>
-        <div class="card-info">
-          <div class="card-cat">Sports & Energy</div>
-          <div class="card-name">Red Bull — Kinetic Energy Ad</div>
-          <div class="card-type">Product Ad · AI Generated</div>
-        </div>
-      </div>
-
-      <!-- Dragon Emperor -->
-      <a href="dragon-emperor.html" class="dragon-card reveal d1">
-        <div class="v-wrap">
-          <video id="v4" src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" loop muted playsinline></video>
-          <div class="v-play"><div class="v-play-btn" onclick="event.preventDefault();toggleV('v4',this)">▶</div></div>
-        </div>
-        <div class="card-info">
-          <div class="card-cat">Gaming · Skin Launch</div>
-          <div class="card-name">Dragon Emperor — Trailer</div>
-          <div class="card-type">Cinematic Trailer · AI Generated</div>
-        </div>
+  <section class="section" id="work" aria-labelledby="work-title">
+    <h2 class="section-title" id="work-title">The lineup</h2>
+    <p class="lede">Self-initiated concepts: brand films, product ads and launch trailers, made to hold a screen of any size.</p>
+    <div class="lineup">
+      <a class="panel big" href="work/lamborghini/">
+        <div class="housing"><div class="screen"><video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></div>
+        <div class="panel-meta"><h3>Dark Reveal</h3><span>Concept for Lamborghini, commercial film</span></div>
       </a>
+      <a class="panel small" href="work/apple/">
+        <div class="housing"><div class="screen"><video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_212105_3cb2c637-dbaa-400f-8f6c-c08bdff71f8c.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></div>
+        <div class="panel-meta"><h3>Particle Brand Film</h3><span>Concept for Apple, brand visual</span></div>
+      </a>
+      <a class="panel small" href="work/red-bull/">
+        <div class="housing"><div class="screen"><video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260613_221335_d019a58d-2a31-45f1-b888-64242bfb83ef.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></div>
+        <div class="panel-meta"><h3>Kinetic Energy Ad</h3><span>Concept for Red Bull, product ad</span></div>
+      </a>
+      <a class="panel big" href="work/dragon-emperor/">
+        <div class="housing"><div class="screen"><video src="https://d8j0ntlcm91z4.cloudfront.net/user_39UIovq0myu4GeOCMsHj4PclXJ6/hf_20260615_181534_7e56b176-fbbe-4d2c-a4ef-841bf64715a6.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></div>
+        <div class="panel-meta"><h3>Dragon Emperor</h3><span>Concept, game skin launch trailer</span></div>
+      </a>
+    </div>
+    <p class="offline"><span class="dot" aria-hidden="true"></span><strong>In production</strong> “The Eye”, a title sequence concept for HBO</p>
+  </section>
 
-      <!-- HBO -->
-      <div class="work-card reveal d2">
-        <div class="v-wrap">
-          <div class="ph">
-            <div class="ph-text">HBO</div>
-            <div class="ph-sub">Coming Soon</div>
-          </div>
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="split">
+      <h2 class="section-title" id="services-title">What I make</h2>
+      <ul class="services">
+        <li><b>Brand films</b><span>Concept, art direction and the full edit</span></li>
+        <li><b>Product ads</b><span>Hero shots and launch spots for social, web and screens</span></li>
+        <li><b>Title sequences</b><span>Typography and motion for openers and trailers</span></li>
+        <li><b>Key art and VFX plates</b><span>Stills and plates for campaigns</span></li>
+        <li><b>Compositing and grade</b><span>Multi-layer composites and color</span></li>
+        <li><b>Delivery</b><span>Sound sync and every aspect ratio a campaign needs</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="split">
+      <div>
+        <h2 class="section-title" id="about-title">About</h2>
+        <div class="about-text">
+          <p>I’m Lhouei Amion. I make motion for brands that want to be seen big: on the feed, on the site, on the screen above the street.</p>
+          <p>Every project starts with a story, so each frame has a reason to exist. My recent work explores AI-assisted production for concept films and launch trailers.</p>
         </div>
-        <div class="card-info">
-          <div class="card-cat">Entertainment</div>
-          <div class="card-name">HBO — "The Eye" Title Sequence</div>
-          <div class="card-type">Motion Design · In Production</div>
+      </div>
+      <dl class="facts">
+        <dt>Based in</dt><dd>San Jose del Monte, Bulacan, Philippines</dd>
+        <dt>Works with</dt><dd>Brands and agencies, anywhere</dd>
+        <dt>Education</dt><dd>BS Information Technology, Bulacan State University</dd>
+        <dt>Availability</dt><dd>Open to new projects</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="closing" id="contact" aria-labelledby="contact-title">
+    <div class="ribbon red">
+  <div class="ribbon-track"><div><span class="ribbon-item">Let’s put your brand on the big screen<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span></div><div aria-hidden="true"><span class="ribbon-item">Let’s put your brand on the big screen<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z"/></svg></span></div></div>
+</div>
+    <div class="section split" style="padding-top: clamp(40px, 6vw, 72px)">
+      <div>
+        <h2 class="section-title" id="contact-title">Contact</h2>
+        <p class="contact-lede">Tell me what you’re launching.</p>
+        <a class="btn btn-big" href="mailto:lhoueijayamion@gmail.com">Email me</a>
+        <a class="contact-email" href="mailto:lhoueijayamion@gmail.com">lhoueijayamion@gmail.com</a>
+        <div class="socials">
+          <a href="https://www.instagram.com/xzxzbczbz/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/mamalhouei" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://github.com/Lowieeed" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
-  <p class="eyebrow reveal">Discipline</p>
-  <h2 class="sec-title reveal d1">What I Deliver</h2>
-  <div class="services-list reveal d2">
-    <div class="service-row">
-      <div class="sr-left">
-        <span class="sr-num">01</span>
-        <span class="sr-name">Creative Direction</span>
-      </div>
-      <div class="sr-tags">
-        <span class="sr-tag">Concept</span><span class="sr-tag">Storyboard</span><span class="sr-tag">Art Direction</span>
-      </div>
-    </div>
-    <div class="service-row">
-      <div class="sr-left">
-        <span class="sr-num">02</span>
-        <span class="sr-name">Motion Graphics</span>
-      </div>
-      <div class="sr-tags">
-        <span class="sr-tag">Title Sequences</span><span class="sr-tag">Brand Animation</span>
-      </div>
-    </div>
-    <div class="service-row">
-      <div class="sr-left">
-        <span class="sr-num">03</span>
-        <span class="sr-name">Cinematic Asset Production</span>
-      </div>
-      <div class="sr-tags">
-        <span class="sr-tag">Key Art</span><span class="sr-tag">VFX Plates</span>
-      </div>
-    </div>
-    <div class="service-row">
-      <div class="sr-left">
-        <span class="sr-num">04</span>
-        <span class="sr-name">Advanced Compositing</span>
-      </div>
-      <div class="sr-tags">
-        <span class="sr-tag">Multi-Layer</span><span class="sr-tag">Color Grade</span>
-      </div>
-    </div>
-    <div class="service-row">
-      <div class="sr-left">
-        <span class="sr-num">05</span>
-        <span class="sr-name">Post-Production</span>
-      </div>
-      <div class="sr-tags">
-        <span class="sr-tag">Sound Sync</span><span class="sr-tag">Platform Delivery</span>
-      </div>
-    </div>
-    <div class="service-row">
-      <div class="sr-left">
-        <span class="sr-num">06</span>
-        <span class="sr-name">Campaign Art Direction</span>
-      </div>
-      <div class="sr-tags">
-        <span class="sr-tag">Gaming</span><span class="sr-tag">Luxury</span><span class="sr-tag">Tech</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <p class="eyebrow reveal">About</p>
-  <div class="about-layout">
-    <div class="about-left reveal d1">
-      <h2 class="about-name">Lhouei<br>Jay<br><span>Amion.</span></h2>
-      <div class="about-desc">
-        <p>Motion designer and art director based in the <strong>Philippines</strong>, focused on cinematic visuals that make brands impossible to ignore.</p>
-        <p>My work lives at the intersection of <strong>storytelling and visual impact</strong>. Every project starts with a narrative — a reason for each frame to exist.</p>
-        <p>I work with <strong>gaming studios, tech brands, and creative agencies</strong> that care about the impression they leave behind.</p>
-      </div>
-    </div>
-    <div class="about-right reveal d2">
-      <div class="about-facts">
-        <div class="fact"><div class="fact-label">Location</div><div class="fact-val">CSJDM, Bulacan · PH</div></div>
-        <div class="fact"><div class="fact-label">Availability</div><div class="fact-val">Open for Briefs</div></div>
-        <div class="fact"><div class="fact-label">Education</div><div class="fact-val">BS Info Tech · BulSU</div></div>
-        <div class="fact"><div class="fact-label">Focus</div><div class="fact-val">Motion · Gaming · Luxury</div></div>
-      </div>
-      <div class="about-avail">
-        <span class="avail-dot"></span>
-        Open to Briefs — 2025
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <p class="eyebrow reveal">Let's Work</p>
-  <h2 class="sec-title reveal d1">Start a Brief</h2>
-  <div class="contact-layout">
-    <div class="reveal d2">
-      <h3 class="contact-headline">Ready to create something <em>unforgettable?</em></h3>
-      <p class="contact-desc">Open to commercial projects, gaming campaigns, brand films, and creative collaborations.</p>
-      <div class="contact-links">
-        <a href="mailto:lhoueijayamion@gmail.com" class="contact-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          lhoueijayamion@gmail.com
-        </a>
-        <a href="https://www.instagram.com/xzxzbczbz/" target="_blank" class="contact-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-          @xzxzbczbz
-        </a>
-        <a href="https://www.facebook.com/mamalhouei" target="_blank" class="contact-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
-          facebook.com/mamalhouei
-        </a>
-        <a href="https://github.com/Lowieeed" target="_blank" class="contact-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-          github.com/Lowieeed
-        </a>
-      </div>
-    </div>
-    <div class="reveal d3">
-      <form id="contact-form" class="form">
-        <div class="form-row">
-          <input type="text" id="fname" placeholder="Your name" required />
-          <input type="email" id="femail" placeholder="Your email" required />
+      <form id="contact-form" class="form" aria-labelledby="form-title" action="https://formspree.io/f/xpqekaod" method="POST">
+        <h3 class="form-title" id="form-title">Or send a message</h3>
+        <div class="row">
+          <label>Name<input type="text" name="name" autocomplete="name" maxlength="100" required /></label>
+          <label>Email<input type="email" name="email" autocomplete="email" maxlength="200" required /></label>
         </div>
-        <input type="text" id="fproject" placeholder="Project type" />
-        <textarea id="fmessage" placeholder="Tell me about your project..." required></textarea>
-        <button type="submit" class="form-btn" id="submit-btn">Send Message →</button>
+        <label>What are you making?<input type="text" name="project" maxlength="100" placeholder="Launch ad, brand film, trailer…" /></label>
+        <label>Message<textarea name="message" maxlength="5000" required></textarea></label>
+        <input class="honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn" type="submit">Send message</button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- POPUP -->
-<div id="popup">
-  <div class="popup-box">
-    <div class="popup-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" style="width:18px;height:18px;"><path d="M5 13l4 4L19 7"/></svg>
-    </div>
-    <p class="popup-title">Message Sent!</p>
-    <p class="popup-sub">Thanks for reaching out. I'll get back to you as soon as possible.</p>
-    <button class="popup-close" onclick="document.getElementById('popup').style.display='none'">Got it</button>
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">LOW<span>WW</span></div>
-  <p class="footer-copy">© 2025 Lhouei Jay P. Amion · Motion Designer & Art Director</p>
-  <div class="footer-links">
-    <a href="https://www.instagram.com/xzxzbczbz/" target="_blank">Instagram</a>
-    <a href="https://www.facebook.com/mamalhouei" target="_blank">Facebook</a>
-    <a href="mailto:lhoueijayamion@gmail.com">Email</a>
-    <a href="https://github.com/Lowieeed" target="_blank">GitHub</a>
-  </div>
+<footer class="site-footer">
+  <span>© <span id="year">2026</span> Lhouei Amion</span>
+  <span>Motion designer and art director, San Jose del Monte, Bulacan</span>
 </footer>
-
-<script>
-/* CURSOR */
-const cur = document.getElementById('cur');
-document.addEventListener('mousemove', e => {
-  cur.style.left = e.clientX + 'px';
-  cur.style.top  = e.clientY + 'px';
-});
-
-/* NAV SCROLL */
-window.addEventListener('scroll', () => {
-  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
-});
-
-/* SCROLL REVEAL */
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-/* VIDEO HOVER AUTOPLAY on row hover */
-document.querySelectorAll('.work-row').forEach(row => {
-  const vid = row.querySelector('video');
-  if (!vid) return;
-  row.addEventListener('mouseenter', () => vid.play());
-  row.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
-});
-
-/* RIGHT CLICK BLOCK */
-document.querySelectorAll('video').forEach(v => v.addEventListener('contextmenu', e => e.preventDefault()));
-
-/* CONTACT FORM */
-document.getElementById('contact-form').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const btn = document.getElementById('submit-btn');
-  btn.textContent = 'Sending...'; btn.disabled = true;
-  try {
-    const res = await fetch('https://formspree.io/f/xpqekaod', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        name: document.getElementById('fname').value,
-        email: document.getElementById('femail').value,
-        project: document.getElementById('fproject').value,
-        message: document.getElementById('fmessage').value
-      })
-    });
-    if (res.ok) { document.getElementById('popup').style.display = 'flex'; this.reset(); }
-    else alert('Something went wrong. Please try again.');
-  } catch { alert('Something went wrong. Please try again.'); }
-  btn.textContent = 'Send Message →'; btn.disabled = false;
-});
-</script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/main.js" defer></script>
 </body>
 </html>
